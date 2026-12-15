@@ -237,7 +237,9 @@
     else if (action === 'advance') m.currentTime = Math.min(m.duration || Infinity, m.currentTime + settings.seek);
 
     const text = action === 'rewind' ? `−${settings.seek}s` : action === 'advance' ? `+${settings.seek}s`
-      : action === 'quieter' || action === 'louder' ? `🔊 ${Math.round(pageVolume * 100)}%` : speedlineLabel(pageSpeed);
+      : action === 'quieter' || action === 'louder'
+        ? `${m.muted || m.volume === 0 ? '🔇' : '🔊'} ${Math.round(pageVolume * 100)}%` // 🔇: the video itself is muted
+        : speedlineLabel(pageSpeed);
     showOverlay(m, text);
     e.preventDefault();
     e.stopImmediatePropagation();
