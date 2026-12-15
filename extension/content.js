@@ -60,6 +60,7 @@
 
   const setRate = (m, speed, force = false) => {
     if (!canChange(m) || (!force && isLive(m))) return;
+    if (!(speed >= SPEEDLINE_MIN && speed <= SPEEDLINE_MAX)) speed = speedlineClamp(pageSpeed);
     if (force) userSet.add(m);
     wanted.set(m, speed);
     if (m.playbackRate === speed && m.defaultPlaybackRate === speed) return;
@@ -77,6 +78,9 @@
     if (!isActive() || !isMedia(m) || isLive(m)) return;
     if (m.playbackRate === expected.get(m)) return; // our own change
     expected.delete(m);
+    // Some players set the speed to 0 to hold the picture while their progress bar is dragged
+    // (Facebook does). That is a pause, not a speed to keep.
+    if (!(m.playbackRate >= SPEEDLINE_MIN && m.playbackRate <= SPEEDLINE_MAX)) return;
     const want = wanted.get(m) ?? pageSpeed;
     if (m.playbackRate === 1 && want !== 1) {
       setRate(m, want); // the site went back to 1×
