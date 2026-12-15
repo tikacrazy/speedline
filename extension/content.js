@@ -22,8 +22,9 @@
 
   const isActive = () => settings && settings.enabled && !speedlineIsExcluded(settings, SITE);
   const isMedia = (el) => el instanceof HTMLMediaElement;
-  // Live streams and camera feeds (video calls) can't play faster.
-  const canChange = (m) => !m.srcObject && m.duration !== Infinity;
+  // Camera and screen-share feeds (video calls) are live and can't play faster. Streamed videos
+  // (Facebook, YouTube…) can report an endless duration while loading, so duration isn't checked.
+  const canChange = (m) => !m.srcObject;
 
   // ---- Setting the speed ----
 
@@ -59,7 +60,7 @@
       tracked.add(m);
       // Per element, so media inside shadow DOM (whose events don't reach the document) works too.
       m.addEventListener('ratechange', onRateChange);
-      for (const ev of ['loadedmetadata', 'loadeddata', 'play']) {
+      for (const ev of ['loadedmetadata', 'loadeddata', 'play', 'playing']) {
         m.addEventListener(ev, () => isActive() && setRate(m, wanted.get(m) ?? pageSpeed));
       }
       m.addEventListener('timeupdate', onTimeUpdate);
@@ -87,7 +88,7 @@
   };
 
   // Media events don't bubble, but they can be caught on the way down (light DOM only).
-  for (const ev of ['loadedmetadata', 'play']) {
+  for (const ev of ['loadedmetadata', 'loadeddata', 'play', 'playing']) {
     document.addEventListener(ev, (e) => track(e.target), true);
   }
 

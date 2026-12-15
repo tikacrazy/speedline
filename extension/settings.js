@@ -15,7 +15,7 @@ const SPEEDLINE_DEFAULTS = {
   autoNext: true,        // Facebook Reels and YouTube Shorts: go to the next one at the end
 };
 
-const SPEEDLINE_PRESETS = [1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4];
+const SPEEDLINE_PRESETS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4];
 const SPEEDLINE_MIN = 0.25;
 const SPEEDLINE_MAX = 16; // Chrome's limit
 
