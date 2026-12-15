@@ -74,11 +74,19 @@ chrome.storage.onChanged.addListener((_, area) => area === 'sync' && load());
 
 // With activeTab, the popup may read the current tab's address after the user clicks the icon.
 chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-  const url = tabs && tabs[0] && tabs[0].url;
+  const tab = tabs && tabs[0];
+  const url = tab && tab.url;
   try {
     const u = new URL(url);
     const blocked = u.hostname === 'chromewebstore.google.com' || u.hostname === 'chrome.google.com';
     if ((u.protocol === 'http:' || u.protocol === 'https:') && !blocked) site = speedlineSite(u.hostname);
   } catch (_) { /* no address: a browser page */ }
   load();
+  // A page opened before Speedline was installed (or reloaded) has no Speedline until it reloads.
+  if (site && tab.id !== undefined) {
+    chrome.tabs.sendMessage(tab.id, { type: 'ping' }, { frameId: 0 }, (reply) => {
+      if (chrome.runtime.lastError || !reply) $('reload').hidden = false;
+    });
+    $('reloadNow').onclick = () => { chrome.tabs.reload(tab.id); window.close(); };
+  }
 });

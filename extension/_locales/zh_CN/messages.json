@@ -139,5 +139,11 @@
   },
   "version": {
     "message": "版本 $1"
+  },
+  "reloadPage": {
+    "message": "重新加载此页面即可在此使用 Speedline。"
+  },
+  "reloadNow": {
+    "message": "重新加载"
   }
 }

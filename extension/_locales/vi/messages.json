@@ -139,5 +139,11 @@
   },
   "version": {
     "message": "Phiên bản $1"
+  },
+  "reloadPage": {
+    "message": "Tải lại trang này để dùng Speedline."
+  },
+  "reloadNow": {
+    "message": "Tải lại"
   }
 }

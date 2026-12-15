@@ -18,5 +18,7 @@ First public release. Compared with the private FB Video Speed builds it was mad
 - Speed label on the video when the speed changes.
 - Next short video at the end on Facebook Reels and YouTube Shorts.
 - Turn off on chosen sites.
+- Live streams keep their normal speed (playing them faster only makes them stall); the shortcuts still work on them.
+- The popup says when a page needs a reload before Speedline works on it.
 - New popup and options page, in light and dark mode, with presets from 0.5× to 4×.
 - English, Vietnamese, Spanish, French, German, Japanese and Simplified Chinese.

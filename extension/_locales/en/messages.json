@@ -139,5 +139,11 @@
   },
   "version": {
     "message": "Version $1"
+  },
+  "reloadPage": {
+    "message": "Reload this page to use Speedline here."
+  },
+  "reloadNow": {
+    "message": "Reload"
   }
 }

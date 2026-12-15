@@ -19,6 +19,7 @@
   const wanted = new WeakMap();   // media -> speed it should play at
   const expected = new WeakMap(); // media -> speed we just set (to tell our changes from the site's)
   const tracked = new WeakSet();
+  const userSet = new WeakSet();  // media whose speed the user changed with a shortcut
 
   const isActive = () => settings && settings.enabled && !speedlineIsExcluded(settings, SITE);
   const isMedia = (el) => el instanceof HTMLMediaElement;
@@ -27,11 +28,16 @@
   // MediaStreams are skipped. Streamed videos can report an endless duration while loading,
   // so duration isn't checked either.
   const canChange = (m) => !(typeof MediaStream !== 'undefined' && m.srcObject instanceof MediaStream);
+  // Live streams report an endless duration. Playing them faster only makes them stall at the live
+  // edge, so the speed isn't set on its own (the shortcuts still work). A video that is still
+  // loading can also say "endless" for a moment, so the speed is set once its duration is known.
+  const isLive = (m) => m.duration === Infinity;
 
   // ---- Setting the speed ----
 
-  const setRate = (m, speed) => {
-    if (!canChange(m)) return;
+  const setRate = (m, speed, force = false) => {
+    if (!canChange(m) || (!force && isLive(m))) return;
+    if (force) userSet.add(m);
     wanted.set(m, speed);
     if (m.playbackRate === speed && m.defaultPlaybackRate === speed) return;
     expected.set(m, speed);
@@ -45,7 +51,7 @@
 
   const onRateChange = (e) => {
     const m = e.target;
-    if (!isActive() || !isMedia(m)) return;
+    if (!isActive() || !isMedia(m) || isLive(m)) return;
     if (m.playbackRate === expected.get(m)) return; // our own change
     expected.delete(m);
     const want = wanted.get(m) ?? pageSpeed;
@@ -62,8 +68,20 @@
       tracked.add(m);
       // Per element, so media inside shadow DOM (whose events don't reach the document) works too.
       m.addEventListener('ratechange', onRateChange);
-      for (const ev of ['loadedmetadata', 'loadeddata', 'play', 'playing']) {
-        m.addEventListener(ev, () => isActive() && setRate(m, wanted.get(m) ?? pageSpeed));
+      for (const ev of ['loadedmetadata', 'loadeddata', 'durationchange', 'play', 'playing']) {
+        m.addEventListener(ev, () => {
+          if (!isActive()) return;
+          if (isLive(m)) {
+            // Turned out to be live: undo our speed, unless the user chose it with a shortcut.
+            if (!userSet.has(m) && m.playbackRate !== 1 && expected.get(m) === m.playbackRate) {
+              expected.set(m, 1);
+              m.defaultPlaybackRate = 1;
+              m.playbackRate = 1;
+            }
+            return;
+          }
+          setRate(m, wanted.get(m) ?? pageSpeed);
+        });
       }
       m.addEventListener('timeupdate', onTimeUpdate);
       m.addEventListener('ended', onEnded);
@@ -107,17 +125,18 @@
 
   // ---- Changing the speed for the whole page ----
 
-  const applyPage = () => {
+  /** force: also live streams, when the user changes the speed with a shortcut. */
+  const applyPage = (force = false) => {
     for (const m of allMedia()) {
       if (!tracked.has(m)) track(m);
-      if (isActive()) setRate(m, pageSpeed);
+      if (isActive()) setRate(m, pageSpeed, force);
     }
   };
 
   let saveTimer = null;
   const changePageSpeed = (speed) => {
     pageSpeed = speedlineClamp(speed);
-    applyPage();
+    applyPage(true);
     // Remember it: for this site, or as the default when sites aren't remembered.
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
@@ -309,6 +328,12 @@
   });
 
   chrome.storage.onChanged.addListener((_, area) => area === 'sync' && load(false));
+
+  // The popup asks whether this page has Speedline (pages opened before Speedline was installed
+  // or reloaded don't, until they are reloaded).
+  chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+    if (IS_TOP && msg && msg.type === 'ping') sendResponse({ speed: isActive() ? pageSpeed : null });
+  });
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && report());
   load(true);
 })();

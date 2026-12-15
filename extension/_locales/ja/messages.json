@@ -139,5 +139,11 @@
   },
   "version": {
     "message": "バージョン $1"
+  },
+  "reloadPage": {
+    "message": "このページで Speedline を使うには再読み込みしてください。"
+  },
+  "reloadNow": {
+    "message": "再読み込み"
   }
 }
