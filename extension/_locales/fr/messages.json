@@ -1,0 +1,143 @@
+{
+  "appName": {
+    "message": "Speedline : vitesse des vidéos"
+  },
+  "appDescription": {
+    "message": "Lisez chaque vidéo et chaque son à votre vitesse, sur tous les sites. Mémorise chaque site, avec des raccourcis clavier."
+  },
+  "badgeOff": {
+    "message": "non"
+  },
+  "titleSpeed": {
+    "message": "Speedline : $1"
+  },
+  "titleOff": {
+    "message": "Speedline : désactivé sur cette page"
+  },
+  "enabled": {
+    "message": "Speedline activé"
+  },
+  "slower": {
+    "message": "Plus lent"
+  },
+  "faster": {
+    "message": "Plus rapide"
+  },
+  "useDefault": {
+    "message": "Utiliser la valeur par défaut"
+  },
+  "offOnSite": {
+    "message": "Désactiver sur ce site"
+  },
+  "options": {
+    "message": "Options"
+  },
+  "speedOnSite": {
+    "message": "Vitesse sur $1"
+  },
+  "speedEverywhere": {
+    "message": "Vitesse sur tous les sites"
+  },
+  "defaultSpeed": {
+    "message": "Vitesse par défaut"
+  },
+  "defaultSpeedSub": {
+    "message": "Utilisée sur tous les sites qui n’ont pas leur propre vitesse."
+  },
+  "notOnThisPage": {
+    "message": "Chrome n’autorise pas les extensions sur cette page."
+  },
+  "rememberedForSite": {
+    "message": "Mémorisée pour ce site"
+  },
+  "usingDefault": {
+    "message": "Valeur par défaut ($1)"
+  },
+  "keySlower": {
+    "message": "Plus lent ($1×)"
+  },
+  "keyFaster": {
+    "message": "Plus rapide ($1×)"
+  },
+  "keyReset": {
+    "message": "1× et retour"
+  },
+  "keyRewind": {
+    "message": "Reculer de $1 s"
+  },
+  "keyAdvance": {
+    "message": "Avancer de $1 s"
+  },
+  "rememberSites": {
+    "message": "Mémoriser la vitesse de chaque site"
+  },
+  "rememberSitesSub": {
+    "message": "La vitesse choisie sur un site y sera réutilisée. Désactivé, cela change la vitesse par défaut."
+  },
+  "overlay": {
+    "message": "Afficher la vitesse sur la vidéo quand elle change"
+  },
+  "autoNext": {
+    "message": "Passer à la vidéo courte suivante à la fin"
+  },
+  "autoNextSub": {
+    "message": "Facebook Reels et YouTube Shorts passent à la suite au lieu de répéter la même vidéo."
+  },
+  "sectionSpeed": {
+    "message": "Vitesse"
+  },
+  "sectionShortcuts": {
+    "message": "Raccourcis clavier"
+  },
+  "shortcuts": {
+    "message": "Utiliser les raccourcis clavier"
+  },
+  "shortcutsSub": {
+    "message": "Ils fonctionnent quand vous ne tapez pas, sur les pages avec une vidéo ou un son. Cliquez sur une touche puis appuyez sur la nouvelle."
+  },
+  "keyHelp": {
+    "message": "Cliquez puis appuyez sur une touche. Retour arrière la supprime."
+  },
+  "step": {
+    "message": "Changement de vitesse par appui"
+  },
+  "seek": {
+    "message": "Secondes à sauter"
+  },
+  "sectionSites": {
+    "message": "Sites mémorisés"
+  },
+  "noSites": {
+    "message": "Aucun site pour l’instant. Changez la vitesse sur un site pour le voir ici."
+  },
+  "sitesOff": {
+    "message": "La mémorisation par site est désactivée."
+  },
+  "sectionExcluded": {
+    "message": "Désactivé sur ces sites"
+  },
+  "noExcluded": {
+    "message": "Aucun. Speedline fonctionne sur tous les sites."
+  },
+  "excludedPlaceholder": {
+    "message": "example.com"
+  },
+  "add": {
+    "message": "Ajouter"
+  },
+  "remove": {
+    "message": "Supprimer"
+  },
+  "resetAll": {
+    "message": "Tout réinitialiser"
+  },
+  "resetConfirm": {
+    "message": "Réinitialiser tous les réglages de Speedline, y compris les sites mémorisés ?"
+  },
+  "saved": {
+    "message": "Enregistré"
+  },
+  "version": {
+    "message": "Version $1"
+  }
+}

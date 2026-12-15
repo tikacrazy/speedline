@@ -1,0 +1,143 @@
+{
+  "appName": {
+    "message": "Speedline: video speed controller"
+  },
+  "appDescription": {
+    "message": "Play every video and audio at your speed, on every site. Remembers each site, with keyboard shortcuts."
+  },
+  "badgeOff": {
+    "message": "off"
+  },
+  "titleSpeed": {
+    "message": "Speedline: $1"
+  },
+  "titleOff": {
+    "message": "Speedline: off on this page"
+  },
+  "enabled": {
+    "message": "Speedline on"
+  },
+  "slower": {
+    "message": "Slower"
+  },
+  "faster": {
+    "message": "Faster"
+  },
+  "useDefault": {
+    "message": "Use default"
+  },
+  "offOnSite": {
+    "message": "Turn off on this site"
+  },
+  "options": {
+    "message": "Options"
+  },
+  "speedOnSite": {
+    "message": "Speed on $1"
+  },
+  "speedEverywhere": {
+    "message": "Speed on every site"
+  },
+  "defaultSpeed": {
+    "message": "Default speed"
+  },
+  "defaultSpeedSub": {
+    "message": "Used on every site that has no speed of its own."
+  },
+  "notOnThisPage": {
+    "message": "Chrome doesn’t let extensions run on this page."
+  },
+  "rememberedForSite": {
+    "message": "Remembered for this site"
+  },
+  "usingDefault": {
+    "message": "Using the default ($1)"
+  },
+  "keySlower": {
+    "message": "Slower ($1×)"
+  },
+  "keyFaster": {
+    "message": "Faster ($1×)"
+  },
+  "keyReset": {
+    "message": "1× and back"
+  },
+  "keyRewind": {
+    "message": "Back $1 s"
+  },
+  "keyAdvance": {
+    "message": "Forward $1 s"
+  },
+  "rememberSites": {
+    "message": "Remember the speed for each site"
+  },
+  "rememberSitesSub": {
+    "message": "A speed you choose on a site is used there next time. When off, it changes the default speed."
+  },
+  "overlay": {
+    "message": "Show the speed on the video when it changes"
+  },
+  "autoNext": {
+    "message": "Go to the next short video at the end"
+  },
+  "autoNextSub": {
+    "message": "Facebook Reels and YouTube Shorts move on instead of playing the same video again."
+  },
+  "sectionSpeed": {
+    "message": "Speed"
+  },
+  "sectionShortcuts": {
+    "message": "Keyboard Shortcuts"
+  },
+  "shortcuts": {
+    "message": "Use keyboard shortcuts"
+  },
+  "shortcutsSub": {
+    "message": "They work while you aren’t typing, on pages with a video or audio. Click a key below and press a new one to change it."
+  },
+  "keyHelp": {
+    "message": "Click, then press a key. Backspace removes it."
+  },
+  "step": {
+    "message": "Speed change per key press"
+  },
+  "seek": {
+    "message": "Seconds to skip"
+  },
+  "sectionSites": {
+    "message": "Remembered Sites"
+  },
+  "noSites": {
+    "message": "No sites yet. Change the speed on a site and it shows up here."
+  },
+  "sitesOff": {
+    "message": "Remembering sites is turned off."
+  },
+  "sectionExcluded": {
+    "message": "Turned Off on These Sites"
+  },
+  "noExcluded": {
+    "message": "None. Speedline works on every site."
+  },
+  "excludedPlaceholder": {
+    "message": "example.com"
+  },
+  "add": {
+    "message": "Add"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "resetAll": {
+    "message": "Reset all settings"
+  },
+  "resetConfirm": {
+    "message": "Reset all Speedline settings, including remembered sites?"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "version": {
+    "message": "Version $1"
+  }
+}

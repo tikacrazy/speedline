@@ -1,0 +1,143 @@
+{
+  "appName": {
+    "message": "Speedline: chỉnh tốc độ video"
+  },
+  "appDescription": {
+    "message": "Phát mọi video và âm thanh ở tốc độ bạn chọn, trên mọi trang. Nhớ tốc độ từng trang, có phím tắt."
+  },
+  "badgeOff": {
+    "message": "tắt"
+  },
+  "titleSpeed": {
+    "message": "Speedline: $1"
+  },
+  "titleOff": {
+    "message": "Speedline: tắt trên trang này"
+  },
+  "enabled": {
+    "message": "Bật Speedline"
+  },
+  "slower": {
+    "message": "Chậm hơn"
+  },
+  "faster": {
+    "message": "Nhanh hơn"
+  },
+  "useDefault": {
+    "message": "Dùng mặc định"
+  },
+  "offOnSite": {
+    "message": "Tắt trên trang này"
+  },
+  "options": {
+    "message": "Tuỳ chọn"
+  },
+  "speedOnSite": {
+    "message": "Tốc độ trên $1"
+  },
+  "speedEverywhere": {
+    "message": "Tốc độ trên mọi trang"
+  },
+  "defaultSpeed": {
+    "message": "Tốc độ mặc định"
+  },
+  "defaultSpeedSub": {
+    "message": "Dùng cho mọi trang chưa có tốc độ riêng."
+  },
+  "notOnThisPage": {
+    "message": "Chrome không cho tiện ích chạy trên trang này."
+  },
+  "rememberedForSite": {
+    "message": "Đã nhớ cho trang này"
+  },
+  "usingDefault": {
+    "message": "Đang dùng mặc định ($1)"
+  },
+  "keySlower": {
+    "message": "Chậm hơn ($1×)"
+  },
+  "keyFaster": {
+    "message": "Nhanh hơn ($1×)"
+  },
+  "keyReset": {
+    "message": "Về 1× và trở lại"
+  },
+  "keyRewind": {
+    "message": "Lùi $1 giây"
+  },
+  "keyAdvance": {
+    "message": "Tới $1 giây"
+  },
+  "rememberSites": {
+    "message": "Nhớ tốc độ cho từng trang"
+  },
+  "rememberSitesSub": {
+    "message": "Tốc độ bạn chọn trên một trang sẽ được dùng lại ở trang đó. Khi tắt, mọi thay đổi áp dụng cho tốc độ mặc định."
+  },
+  "overlay": {
+    "message": "Hiện tốc độ trên video khi thay đổi"
+  },
+  "autoNext": {
+    "message": "Tự chuyển video ngắn kế tiếp khi hết"
+  },
+  "autoNextSub": {
+    "message": "Facebook Reels và YouTube Shorts chuyển sang video kế thay vì phát lại video cũ."
+  },
+  "sectionSpeed": {
+    "message": "Tốc độ"
+  },
+  "sectionShortcuts": {
+    "message": "Phím tắt"
+  },
+  "shortcuts": {
+    "message": "Dùng phím tắt"
+  },
+  "shortcutsSub": {
+    "message": "Phím tắt hoạt động khi bạn không gõ chữ, trên trang có video hoặc âm thanh. Bấm vào ô phím bên dưới rồi nhấn phím mới để đổi."
+  },
+  "keyHelp": {
+    "message": "Bấm vào rồi nhấn phím. Backspace để xoá."
+  },
+  "step": {
+    "message": "Mức đổi tốc độ mỗi lần nhấn"
+  },
+  "seek": {
+    "message": "Số giây tua"
+  },
+  "sectionSites": {
+    "message": "Trang đã nhớ tốc độ"
+  },
+  "noSites": {
+    "message": "Chưa có trang nào. Đổi tốc độ trên một trang thì trang đó sẽ hiện ở đây."
+  },
+  "sitesOff": {
+    "message": "Đang tắt nhớ tốc độ từng trang."
+  },
+  "sectionExcluded": {
+    "message": "Tắt trên các trang này"
+  },
+  "noExcluded": {
+    "message": "Chưa có. Speedline chạy trên mọi trang."
+  },
+  "excludedPlaceholder": {
+    "message": "example.com"
+  },
+  "add": {
+    "message": "Thêm"
+  },
+  "remove": {
+    "message": "Xoá"
+  },
+  "resetAll": {
+    "message": "Đặt lại tất cả"
+  },
+  "resetConfirm": {
+    "message": "Đặt lại toàn bộ cài đặt Speedline, kể cả các trang đã nhớ?"
+  },
+  "saved": {
+    "message": "Đã lưu"
+  },
+  "version": {
+    "message": "Phiên bản $1"
+  }
+}

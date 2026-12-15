@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to Speedline are documented here.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-15
+
+First public release. Compared with the private FB Video Speed builds it was made from, Speedline works on every site instead of only Facebook.
+
+### Added
+- Default speed for every `<video>` and `<audio>` on every site, also inside frames and shadow DOM.
+- Speed put back when a site resets it to 1×; a speed picked in the site's own menu is kept.
+- Speed remembered for each site (can be turned off).
+- Keyboard shortcuts: S slower, D faster, R 1× and back, Z back 10 s, X forward 10 s. Keys, step and skip length can be changed.
+- Speed label on the video when the speed changes.
+- Next short video at the end on Facebook Reels and YouTube Shorts.
+- Turn off on chosen sites.
+- New popup and options page, in light and dark mode.
+- English, Vietnamese, Spanish, French, German, Japanese and Simplified Chinese.

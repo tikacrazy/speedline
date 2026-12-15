@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speedline: play every video at your speed</title>
+<meta name="description" content="Speedline is a free, open-source Chrome extension that plays every video and audio at your speed on every site, remembers each site and adds keyboard shortcuts.">
+<meta property="og:title" content="Speedline">
+<meta property="og:description" content="Speedline is a free, open-source Chrome extension that plays every video and audio at your speed on every site, remembers each site and adds keyboard shortcuts.">
+<meta property="og:image" content="https://tikacrazy.github.io/speedline/screenshot.png">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg:#0b0d12; --card:#151922; --line:#232838; --text:#e7e9ee; --muted:#9aa1b2; --accent:#2563EB; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#f7f8fb; --card:#ffffff; --line:#e3e6ee; --text:#151821; --muted:#5b6274; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 24px; }
+  header { text-align:center; padding:72px 0 40px; }
+  header img.icon { width:112px; height:112px; }
+  h1 { font-size:44px; margin:12px 0 4px; letter-spacing:-0.02em; }
+  .tagline { font-size:20px; color:var(--muted); margin:0 auto 28px; max-width:620px; }
+  .buttons { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:12px 22px; border-radius:12px; font-weight:600; border:1px solid var(--line); color:var(--text); background:var(--card); }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn:hover { text-decoration:none; filter:brightness(1.08); }
+  .meta { color:var(--muted); font-size:14px; margin-top:14px; }
+  .shot { margin:24px auto 56px; text-align:center; }
+  .shot img { max-width:100%; border-radius:14px; border:1px solid var(--line); box-shadow:0 20px 60px rgba(0,0,0,.35); }
+  h2 { font-size:26px; margin:48px 0 18px; text-align:center; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  .steps { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:8px 28px; }
+  .steps li { margin:12px 0; }
+  code { background:rgba(127,127,127,.15); padding:2px 6px; border-radius:6px; font-size:14px; }
+  pre { background:rgba(127,127,127,.12); padding:12px 16px; border-radius:10px; overflow-x:auto; }
+  pre code { background:none; padding:0; }
+  .note { color:var(--muted); font-size:15px; text-align:center; max-width:680px; margin:16px auto 0; }
+  footer { text-align:center; color:var(--muted); font-size:14px; padding:56px 0 40px; }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <img class="icon" src="icon.png" alt="Speedline icon">
+  <h1>Speedline</h1>
+  <p class="tagline">Play every video at your speed, on every site. A small Chrome extension, free and open source.</p>
+  <div class="buttons">
+    <a class="btn primary" href="https://github.com/tikacrazy/speedline/releases/latest">⬇️ Download for Chrome</a>
+    <a class="btn" href="https://github.com/tikacrazy/speedline">View on GitHub</a>
+  </div>
+  <p class="meta">Free and open source (MIT) · Chrome, Edge, Brave, Arc and other Chromium browsers</p>
+</header>
+
+<div class="wrap shot"><img src="screenshot.png" alt="Speedline popup next to a video showing 1.75×"></div>
+
+<main class="wrap">
+  <h2>Features</h2>
+  <div class="grid">
+    <div class="card"><h3>🌐 Every site</h3><p>Any video or audio player, also inside frames and shadow DOM.</p></div>
+    <div class="card"><h3>📌 Keeps your speed</h3><p>When a site goes back to 1×, Speedline puts your speed back.</p></div>
+    <div class="card"><h3>💾 Remembers each site</h3><p>Lectures at 1.75×, YouTube at 1.5×, podcasts at 2×.</p></div>
+    <div class="card"><h3>⌨️ Keyboard shortcuts</h3><p><b>S</b> slower, <b>D</b> faster, <b>R</b> 1× and back, <b>Z</b>/<b>X</b> skip 10 s. Change any key.</p></div>
+    <div class="card"><h3>⏭ Next short video</h3><p>Facebook Reels and YouTube Shorts move on instead of looping.</p></div>
+    <div class="card"><h3>🔒 Private</h3><p>No tracking and no network requests. 7 languages, light and dark.</p></div>
+  </div>
+
+  <h2>Install</h2>
+  <ol class="steps">
+    <li>Download <code>Speedline-x.y.z.zip</code> from the <a href="https://github.com/tikacrazy/speedline/releases/latest">latest release</a> and unzip it somewhere it will stay.</li>
+    <li>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b>.</li>
+    <li>Click <b>Load unpacked</b> and choose the unzipped folder.</li>
+    <li>Pin Speedline from the puzzle-piece menu, and reload pages that were already open.</li>
+  </ol>
+  <p class="note">Chrome says Speedline can read and change data on all websites, because it has to find the video players on every site. It only changes their speed and position, and collects nothing.</p>
+</main>
+
+<footer class="wrap">
+  Sister apps for macOS: <a href="https://tikacrazy.github.io/taskline/">Taskline</a>, <a href="https://tikacrazy.github.io/menuline/">Menuline</a> and <a href="https://tikacrazy.github.io/crispline/">Crispline</a>.<br>
+  Made by <a href="https://github.com/tikacrazy">Tika Crazy</a> · <a href="https://github.com/tikacrazy/speedline/issues">Report a bug</a> · <a href="https://github.com/tikacrazy/speedline/blob/main/CHANGELOG.md">What's new</a>
+  <br><small>Chrome and YouTube are trademarks of Google LLC. Facebook is a trademark of Meta Platforms, Inc. Speedline is not affiliated with them.</small>
+</footer>
+</body>
+</html>

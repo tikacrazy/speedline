@@ -1,0 +1,143 @@
+{
+  "appName": {
+    "message": "Speedline：视频播放速度"
+  },
+  "appDescription": {
+    "message": "在所有网站上以你选择的速度播放视频和音频。记住每个网站的速度，并支持键盘快捷键。"
+  },
+  "badgeOff": {
+    "message": "关"
+  },
+  "titleSpeed": {
+    "message": "Speedline：$1"
+  },
+  "titleOff": {
+    "message": "Speedline：在此页面已关闭"
+  },
+  "enabled": {
+    "message": "启用 Speedline"
+  },
+  "slower": {
+    "message": "更慢"
+  },
+  "faster": {
+    "message": "更快"
+  },
+  "useDefault": {
+    "message": "使用默认"
+  },
+  "offOnSite": {
+    "message": "在此网站关闭"
+  },
+  "options": {
+    "message": "选项"
+  },
+  "speedOnSite": {
+    "message": "$1 上的速度"
+  },
+  "speedEverywhere": {
+    "message": "所有网站的速度"
+  },
+  "defaultSpeed": {
+    "message": "默认速度"
+  },
+  "defaultSpeedSub": {
+    "message": "用于所有没有单独速度的网站。"
+  },
+  "notOnThisPage": {
+    "message": "Chrome 不允许扩展程序在此页面运行。"
+  },
+  "rememberedForSite": {
+    "message": "已为此网站记住"
+  },
+  "usingDefault": {
+    "message": "正在使用默认（$1）"
+  },
+  "keySlower": {
+    "message": "更慢（$1×）"
+  },
+  "keyFaster": {
+    "message": "更快（$1×）"
+  },
+  "keyReset": {
+    "message": "切换 1× 与原速度"
+  },
+  "keyRewind": {
+    "message": "后退 $1 秒"
+  },
+  "keyAdvance": {
+    "message": "前进 $1 秒"
+  },
+  "rememberSites": {
+    "message": "为每个网站记住速度"
+  },
+  "rememberSitesSub": {
+    "message": "在某个网站选择的速度下次会继续使用。关闭后，将改为修改默认速度。"
+  },
+  "overlay": {
+    "message": "更改速度时在视频上显示"
+  },
+  "autoNext": {
+    "message": "播放结束后切换到下一个短视频"
+  },
+  "autoNextSub": {
+    "message": "Facebook Reels 和 YouTube Shorts 会切换到下一个，而不是重复播放同一个视频。"
+  },
+  "sectionSpeed": {
+    "message": "速度"
+  },
+  "sectionShortcuts": {
+    "message": "键盘快捷键"
+  },
+  "shortcuts": {
+    "message": "使用键盘快捷键"
+  },
+  "shortcutsSub": {
+    "message": "在有视频或音频的页面上、未输入文字时可用。点击下方按键后按新键即可更改。"
+  },
+  "keyHelp": {
+    "message": "点击后按一个键。退格键可删除。"
+  },
+  "step": {
+    "message": "每次按键的速度变化"
+  },
+  "seek": {
+    "message": "跳转秒数"
+  },
+  "sectionSites": {
+    "message": "已记住的网站"
+  },
+  "noSites": {
+    "message": "暂无网站。在某个网站更改速度后会显示在这里。"
+  },
+  "sitesOff": {
+    "message": "已关闭按网站记住速度。"
+  },
+  "sectionExcluded": {
+    "message": "在这些网站上关闭"
+  },
+  "noExcluded": {
+    "message": "无。Speedline 在所有网站上运行。"
+  },
+  "excludedPlaceholder": {
+    "message": "example.com"
+  },
+  "add": {
+    "message": "添加"
+  },
+  "remove": {
+    "message": "移除"
+  },
+  "resetAll": {
+    "message": "全部重置"
+  },
+  "resetConfirm": {
+    "message": "要重置 Speedline 的所有设置（包括已记住的网站）吗？"
+  },
+  "saved": {
+    "message": "已保存"
+  },
+  "version": {
+    "message": "版本 $1"
+  }
+}

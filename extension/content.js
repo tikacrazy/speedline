@@ -1,0 +1,311 @@
+// Speedline content script. Runs in every frame of every page (settings.js is loaded first).
+//
+// Sets the chosen speed on every <video> and <audio>, keeps it when a site resets it (many players
+// go back to 1× when the source changes), adds keyboard shortcuts and shows the speed on the video.
+(() => {
+  if (window.__speedlineLoaded) return;
+  window.__speedlineLoaded = true;
+
+  // The site is the top page's, also inside frames, so a video embedded on a course site
+  // follows that site's speed and matches what the popup shows.
+  const origins = location.ancestorOrigins;
+  const topHost = origins && origins.length ? new URL(origins[origins.length - 1]).hostname : location.hostname;
+  const SITE = speedlineSite(topHost);
+  const IS_TOP = window === window.top;
+
+  let settings = null;     // loaded from storage
+  let pageSpeed = 1;       // speed for this page
+  let lastSpeed = null;    // for the reset key: toggles between 1× and this
+  const wanted = new WeakMap();   // media -> speed it should play at
+  const expected = new WeakMap(); // media -> speed we just set (to tell our changes from the site's)
+  const tracked = new WeakSet();
+
+  const isActive = () => settings && settings.enabled && !speedlineIsExcluded(settings, SITE);
+  const isMedia = (el) => el instanceof HTMLMediaElement;
+  // Live streams and camera feeds (video calls) can't play faster.
+  const canChange = (m) => !m.srcObject && m.duration !== Infinity;
+
+  // ---- Setting the speed ----
+
+  const setRate = (m, speed) => {
+    if (!canChange(m)) return;
+    wanted.set(m, speed);
+    if (m.playbackRate === speed && m.defaultPlaybackRate === speed) return;
+    expected.set(m, speed);
+    try {
+      m.defaultPlaybackRate = speed;
+      m.playbackRate = speed;
+    } catch (_) {
+      // Some players throw for rates they don't support.
+    }
+  };
+
+  const onRateChange = (e) => {
+    const m = e.target;
+    if (!isActive() || !isMedia(m)) return;
+    if (m.playbackRate === expected.get(m)) return; // our own change
+    expected.delete(m);
+    const want = wanted.get(m) ?? pageSpeed;
+    if (m.playbackRate === 1 && want !== 1) {
+      setRate(m, want); // the site went back to 1×
+    } else {
+      wanted.set(m, m.playbackRate); // the user picked a speed in the site's own menu: keep it
+    }
+  };
+
+  const track = (m) => {
+    if (!isMedia(m)) return;
+    if (!tracked.has(m)) {
+      tracked.add(m);
+      // Per element, so media inside shadow DOM (whose events don't reach the document) works too.
+      m.addEventListener('ratechange', onRateChange);
+      for (const ev of ['loadedmetadata', 'loadeddata', 'play']) {
+        m.addEventListener(ev, () => isActive() && setRate(m, wanted.get(m) ?? pageSpeed));
+      }
+      m.addEventListener('timeupdate', onTimeUpdate);
+      m.addEventListener('ended', onEnded);
+    }
+    if (isActive()) setRate(m, wanted.get(m) ?? pageSpeed);
+  };
+
+  // ---- Finding media, also in open shadow roots ----
+
+  const allMedia = () => {
+    const found = [];
+    const visit = (root) => {
+      root.querySelectorAll('video, audio').forEach((m) => found.push(m));
+      root.querySelectorAll('*').forEach((el) => el.shadowRoot && visit(el.shadowRoot));
+    };
+    visit(document);
+    return found;
+  };
+
+  let scanTimer = null;
+  const scanSoon = () => {
+    if (scanTimer) return;
+    scanTimer = setTimeout(() => { scanTimer = null; allMedia().forEach(track); }, 1500);
+  };
+
+  // Media events don't bubble, but they can be caught on the way down (light DOM only).
+  for (const ev of ['loadedmetadata', 'play']) {
+    document.addEventListener(ev, (e) => track(e.target), true);
+  }
+
+  new MutationObserver((mutations) => {
+    for (const mu of mutations) {
+      for (const n of mu.addedNodes) {
+        if (n.nodeType !== 1) continue;
+        if (isMedia(n)) track(n);
+        else if (n.querySelector && n.querySelector('video, audio')) n.querySelectorAll('video, audio').forEach(track);
+      }
+    }
+    scanSoon();
+  }).observe(document.documentElement || document, { childList: true, subtree: true });
+
+  // ---- Changing the speed for the whole page ----
+
+  const applyPage = () => {
+    for (const m of allMedia()) {
+      if (!tracked.has(m)) track(m);
+      if (isActive()) setRate(m, pageSpeed);
+    }
+  };
+
+  let saveTimer = null;
+  const changePageSpeed = (speed) => {
+    pageSpeed = speedlineClamp(speed);
+    applyPage();
+    // Remember it: for this site, or as the default when sites aren't remembered.
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      if (settings.rememberSites) {
+        chrome.storage.sync.set({ sites: speedlineSiteUpdate(settings, SITE, pageSpeed) });
+      } else {
+        chrome.storage.sync.set({ speed: pageSpeed });
+      }
+    }, 400);
+  };
+
+  const report = () => {
+    if (!IS_TOP) return;
+    try {
+      chrome.runtime.sendMessage({ type: 'speed', speed: isActive() ? pageSpeed : null });
+    } catch (_) {
+      // The extension was reloaded or removed; this old copy of the script just stops reporting.
+    }
+  };
+
+  const restoreAll = () => {
+    for (const m of allMedia()) {
+      if (!canChange(m) || m.playbackRate === 1) continue;
+      expected.set(m, 1);
+      m.defaultPlaybackRate = 1;
+      m.playbackRate = 1;
+    }
+  };
+
+  // ---- Keyboard shortcuts ----
+
+  const isTyping = (e) => {
+    const t = e.composedPath ? e.composedPath()[0] : e.target;
+    if (!(t instanceof Element)) return false;
+    if (t.isContentEditable) return true;
+    const tag = t.tagName;
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+  };
+
+  const isVisible = (m) => {
+    const r = m.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.bottom > 0 && r.right > 0 &&
+      r.top < innerHeight && r.left < innerWidth;
+  };
+
+  /** The media a key press is about: the biggest one playing on screen, else the biggest on screen. */
+  const mainMedia = () => {
+    const list = allMedia().filter((m) => canChange(m) && (m.tagName === 'AUDIO' || isVisible(m)));
+    const area = (m) => { const r = m.getBoundingClientRect(); return r.width * r.height; };
+    const playing = list.filter((m) => !m.paused);
+    const pick = (playing.length ? playing : list).sort((a, b) => area(b) - area(a));
+    return pick[0] || null;
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if (!isActive() || !settings.shortcuts || e.ctrlKey || e.metaKey || e.altKey || isTyping(e)) return;
+    const key = (e.key || '').toLowerCase();
+    const k = settings.keys;
+    const action = Object.keys(k).find((name) => k[name] && k[name].toLowerCase() === key);
+    if (!action) return;
+    const m = mainMedia();
+    if (!m) return; // no media here: leave the key to the page
+
+    if (action === 'slower') changePageSpeed(pageSpeed - settings.step);
+    else if (action === 'faster') changePageSpeed(pageSpeed + settings.step);
+    else if (action === 'reset') {
+      if (pageSpeed !== 1) { lastSpeed = pageSpeed; changePageSpeed(1); }
+      else changePageSpeed(lastSpeed || settings.speed);
+    } else if (action === 'rewind') m.currentTime = Math.max(0, m.currentTime - settings.seek);
+    else if (action === 'advance') m.currentTime = Math.min(m.duration || Infinity, m.currentTime + settings.seek);
+
+    const text = action === 'rewind' ? `−${settings.seek}s` : action === 'advance' ? `+${settings.seek}s` : speedlineLabel(pageSpeed);
+    showOverlay(m, text);
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }, true);
+
+  // ---- Speed shown on the video ----
+
+  let overlayHost = null;
+  let overlayBox = null;
+  let overlayTimer = null;
+
+  const showOverlay = (m, text) => {
+    if (!settings.overlay || m.tagName !== 'VIDEO') return;
+    if (!overlayHost) {
+      overlayHost = document.createElement('speedline-overlay');
+      const shadow = overlayHost.attachShadow({ mode: 'closed' });
+      overlayBox = document.createElement('div');
+      const style = document.createElement('style');
+      style.textContent = `div { position: fixed; z-index: 2147483647; pointer-events: none;
+        padding: 6px 12px; border-radius: 10px; background: rgba(20, 22, 28, .78); color: #fff;
+        font: 600 18px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+        letter-spacing: .01em; backdrop-filter: blur(8px); opacity: 0; }`;
+      shadow.append(style, overlayBox);
+    }
+    // In full screen, only the full-screen element is drawn, so the overlay goes inside it.
+    const parent = document.fullscreenElement || document.documentElement;
+    if (overlayHost.parentNode !== parent) parent.appendChild(overlayHost);
+    const r = m.getBoundingClientRect();
+    overlayBox.textContent = text;
+    overlayBox.style.left = `${Math.max(8, r.left + 14)}px`;
+    overlayBox.style.top = `${Math.max(8, r.top + 14)}px`;
+    overlayBox.style.transition = 'none'; // appear at once, fade out slowly
+    overlayBox.style.opacity = '1';
+    clearTimeout(overlayTimer);
+    overlayTimer = setTimeout(() => {
+      overlayBox.style.transition = 'opacity .35s';
+      overlayBox.style.opacity = '0';
+    }, 900);
+  };
+
+  // ---- Next short video at the end (Facebook Reels, YouTube Shorts) ----
+
+  const SHORTS = [
+    {
+      // Facebook Reels loop each video forever.
+      matches: () => /(^|\.)facebook\.com$/.test(location.hostname) && /^\/(reel|reels)\b/.test(location.pathname),
+      stopLoop: true,
+      next: () => clickFirst(['Next card', 'Next reel', 'Next', 'Thẻ tiếp theo', 'Reel tiếp theo', 'Tiếp']
+        .map((l) => `[role="button"][aria-label="${l}"]`)),
+    },
+    {
+      matches: () => /(^|\.)youtube\.com$/.test(location.hostname) && location.pathname.startsWith('/shorts/'),
+      stopLoop: false,
+      next: () => clickFirst(['#navigation-button-down button', 'button[aria-label="Next video"]']),
+    },
+  ];
+
+  const clickFirst = (selectors) => {
+    for (const sel of selectors) {
+      const el = [...document.querySelectorAll(sel)]
+        .find((b) => b.getClientRects().length > 0 && b.getAttribute('aria-disabled') !== 'true' && !b.disabled);
+      if (el) { el.click(); return true; }
+    }
+    // Both sites also move to the next video with the down arrow key.
+    for (const type of ['keydown', 'keyup']) {
+      document.dispatchEvent(new KeyboardEvent(type, {
+        key: 'ArrowDown', code: 'ArrowDown', keyCode: 40, which: 40, bubbles: true, cancelable: true,
+      }));
+    }
+    return false;
+  };
+
+  let lastNext = 0;
+  const lastTime = new WeakMap();
+  const shortsFor = (m) => {
+    if (!settings || !settings.autoNext || !isActive() || m.tagName !== 'VIDEO') return null;
+    if (!Number.isFinite(m.duration) || m.duration <= 1) return null;
+    return SHORTS.find((s) => s.matches()) || null;
+  };
+  const goNext = (s) => {
+    const now = Date.now();
+    if (now - lastNext < 2000) return;
+    lastNext = now;
+    s.next();
+  };
+
+  function onEnded(e) {
+    const s = shortsFor(e.target);
+    if (s) goNext(s);
+  }
+
+  // A looping video jumps from its end back to the start: treat that as the end.
+  function onTimeUpdate(e) {
+    const m = e.target;
+    const s = shortsFor(m);
+    if (!s) return;
+    const prev = lastTime.get(m) ?? 0;
+    const cur = m.currentTime;
+    lastTime.set(m, cur);
+    if (s.stopLoop && m.loop) m.loop = false; // lets 'ended' fire
+    if (!m.paused && prev >= m.duration - 1.5 && cur < 1) goNext(s);
+  }
+
+  // ---- Settings ----
+
+  const load = (initial) => speedlineLoad((s) => {
+    const wasActive = isActive();
+    settings = s;
+    pageSpeed = speedlineSpeedFor(s, SITE);
+    if (isActive()) {
+      // A new page speed applies to every media element, also ones changed in the site's menu.
+      for (const m of allMedia()) { track(m); setRate(m, pageSpeed); }
+    } else if (wasActive && !initial) {
+      restoreAll();
+    }
+    report();
+  });
+
+  chrome.storage.onChanged.addListener((_, area) => area === 'sync' && load(false));
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && report());
+  load(true);
+})();

@@ -1,0 +1,143 @@
+{
+  "appName": {
+    "message": "Speedline: control de velocidad de vídeo"
+  },
+  "appDescription": {
+    "message": "Reproduce todos los vídeos y audios a tu velocidad en cualquier sitio. Recuerda cada sitio y tiene atajos de teclado."
+  },
+  "badgeOff": {
+    "message": "no"
+  },
+  "titleSpeed": {
+    "message": "Speedline: $1"
+  },
+  "titleOff": {
+    "message": "Speedline: desactivado en esta página"
+  },
+  "enabled": {
+    "message": "Speedline activado"
+  },
+  "slower": {
+    "message": "Más lento"
+  },
+  "faster": {
+    "message": "Más rápido"
+  },
+  "useDefault": {
+    "message": "Usar predeterminada"
+  },
+  "offOnSite": {
+    "message": "Desactivar en este sitio"
+  },
+  "options": {
+    "message": "Opciones"
+  },
+  "speedOnSite": {
+    "message": "Velocidad en $1"
+  },
+  "speedEverywhere": {
+    "message": "Velocidad en todos los sitios"
+  },
+  "defaultSpeed": {
+    "message": "Velocidad predeterminada"
+  },
+  "defaultSpeedSub": {
+    "message": "Se usa en todos los sitios sin velocidad propia."
+  },
+  "notOnThisPage": {
+    "message": "Chrome no deja que las extensiones funcionen en esta página."
+  },
+  "rememberedForSite": {
+    "message": "Recordada para este sitio"
+  },
+  "usingDefault": {
+    "message": "Usando la predeterminada ($1)"
+  },
+  "keySlower": {
+    "message": "Más lento ($1×)"
+  },
+  "keyFaster": {
+    "message": "Más rápido ($1×)"
+  },
+  "keyReset": {
+    "message": "1× y volver"
+  },
+  "keyRewind": {
+    "message": "Atrás $1 s"
+  },
+  "keyAdvance": {
+    "message": "Adelante $1 s"
+  },
+  "rememberSites": {
+    "message": "Recordar la velocidad de cada sitio"
+  },
+  "rememberSitesSub": {
+    "message": "La velocidad que elijas en un sitio se usará allí la próxima vez. Si está desactivado, cambia la velocidad predeterminada."
+  },
+  "overlay": {
+    "message": "Mostrar la velocidad en el vídeo al cambiarla"
+  },
+  "autoNext": {
+    "message": "Pasar al siguiente vídeo corto al terminar"
+  },
+  "autoNextSub": {
+    "message": "Facebook Reels y YouTube Shorts pasan al siguiente en lugar de repetir el mismo vídeo."
+  },
+  "sectionSpeed": {
+    "message": "Velocidad"
+  },
+  "sectionShortcuts": {
+    "message": "Atajos de teclado"
+  },
+  "shortcuts": {
+    "message": "Usar atajos de teclado"
+  },
+  "shortcutsSub": {
+    "message": "Funcionan mientras no escribes, en páginas con vídeo o audio. Haz clic en una tecla y pulsa otra para cambiarla."
+  },
+  "keyHelp": {
+    "message": "Haz clic y pulsa una tecla. Retroceso la quita."
+  },
+  "step": {
+    "message": "Cambio de velocidad por pulsación"
+  },
+  "seek": {
+    "message": "Segundos que saltar"
+  },
+  "sectionSites": {
+    "message": "Sitios recordados"
+  },
+  "noSites": {
+    "message": "Aún no hay sitios. Cambia la velocidad en un sitio y aparecerá aquí."
+  },
+  "sitesOff": {
+    "message": "Recordar sitios está desactivado."
+  },
+  "sectionExcluded": {
+    "message": "Desactivado en estos sitios"
+  },
+  "noExcluded": {
+    "message": "Ninguno. Speedline funciona en todos los sitios."
+  },
+  "excludedPlaceholder": {
+    "message": "example.com"
+  },
+  "add": {
+    "message": "Añadir"
+  },
+  "remove": {
+    "message": "Quitar"
+  },
+  "resetAll": {
+    "message": "Restablecer todo"
+  },
+  "resetConfirm": {
+    "message": "¿Restablecer todos los ajustes de Speedline, incluidos los sitios recordados?"
+  },
+  "saved": {
+    "message": "Guardado"
+  },
+  "version": {
+    "message": "Versión $1"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "appName": {
+    "message": "Speedline: Videogeschwindigkeit"
+  },
+  "appDescription": {
+    "message": "Spielt jedes Video und Audio in deinem Tempo ab, auf jeder Website. Merkt sich jede Website, mit Tastenkürzeln."
+  },
+  "badgeOff": {
+    "message": "aus"
+  },
+  "titleSpeed": {
+    "message": "Speedline: $1"
+  },
+  "titleOff": {
+    "message": "Speedline: auf dieser Seite aus"
+  },
+  "enabled": {
+    "message": "Speedline an"
+  },
+  "slower": {
+    "message": "Langsamer"
+  },
+  "faster": {
+    "message": "Schneller"
+  },
+  "useDefault": {
+    "message": "Standard verwenden"
+  },
+  "offOnSite": {
+    "message": "Auf dieser Website ausschalten"
+  },
+  "options": {
+    "message": "Optionen"
+  },
+  "speedOnSite": {
+    "message": "Tempo auf $1"
+  },
+  "speedEverywhere": {
+    "message": "Tempo auf allen Websites"
+  },
+  "defaultSpeed": {
+    "message": "Standardtempo"
+  },
+  "defaultSpeedSub": {
+    "message": "Gilt für alle Websites ohne eigenes Tempo."
+  },
+  "notOnThisPage": {
+    "message": "Chrome lässt Erweiterungen auf dieser Seite nicht zu."
+  },
+  "rememberedForSite": {
+    "message": "Für diese Website gemerkt"
+  },
+  "usingDefault": {
+    "message": "Standard ($1)"
+  },
+  "keySlower": {
+    "message": "Langsamer ($1×)"
+  },
+  "keyFaster": {
+    "message": "Schneller ($1×)"
+  },
+  "keyReset": {
+    "message": "1× und zurück"
+  },
+  "keyRewind": {
+    "message": "$1 s zurück"
+  },
+  "keyAdvance": {
+    "message": "$1 s vor"
+  },
+  "rememberSites": {
+    "message": "Tempo für jede Website merken"
+  },
+  "rememberSitesSub": {
+    "message": "Ein auf einer Website gewähltes Tempo wird dort wieder verwendet. Wenn aus, ändert es das Standardtempo."
+  },
+  "overlay": {
+    "message": "Tempo beim Ändern im Video anzeigen"
+  },
+  "autoNext": {
+    "message": "Am Ende zum nächsten Kurzvideo wechseln"
+  },
+  "autoNextSub": {
+    "message": "Facebook Reels und YouTube Shorts gehen weiter, statt dasselbe Video zu wiederholen."
+  },
+  "sectionSpeed": {
+    "message": "Tempo"
+  },
+  "sectionShortcuts": {
+    "message": "Tastenkürzel"
+  },
+  "shortcuts": {
+    "message": "Tastenkürzel verwenden"
+  },
+  "shortcutsSub": {
+    "message": "Sie funktionieren, wenn du nicht tippst, auf Seiten mit Video oder Audio. Klicke auf eine Taste und drücke die neue."
+  },
+  "keyHelp": {
+    "message": "Klicken, dann eine Taste drücken. Rücktaste entfernt sie."
+  },
+  "step": {
+    "message": "Tempoänderung pro Tastendruck"
+  },
+  "seek": {
+    "message": "Sekunden zum Springen"
+  },
+  "sectionSites": {
+    "message": "Gemerkte Websites"
+  },
+  "noSites": {
+    "message": "Noch keine Websites. Ändere auf einer Website das Tempo, dann erscheint sie hier."
+  },
+  "sitesOff": {
+    "message": "Websites merken ist ausgeschaltet."
+  },
+  "sectionExcluded": {
+    "message": "Auf diesen Websites aus"
+  },
+  "noExcluded": {
+    "message": "Keine. Speedline läuft auf allen Websites."
+  },
+  "excludedPlaceholder": {
+    "message": "example.com"
+  },
+  "add": {
+    "message": "Hinzufügen"
+  },
+  "remove": {
+    "message": "Entfernen"
+  },
+  "resetAll": {
+    "message": "Alles zurücksetzen"
+  },
+  "resetConfirm": {
+    "message": "Alle Speedline-Einstellungen zurücksetzen, auch gemerkte Websites?"
+  },
+  "saved": {
+    "message": "Gespeichert"
+  },
+  "version": {
+    "message": "Version $1"
+  }
+}

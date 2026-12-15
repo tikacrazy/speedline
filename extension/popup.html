@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="ui.css" />
+  <style>
+    body { width: 300px; padding: 12px; }
+    header { display: flex; align-items: center; gap: 10px; margin: 2px 2px 12px; }
+    header img { width: 28px; height: 28px; }
+    header h1 { font-size: 15px; margin: 0; flex: 1; }
+    .site { padding: 12px 14px; }
+    .site-name { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .big { display: flex; align-items: center; justify-content: space-between; margin: 6px 0 10px; }
+    .big output { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+    .step { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--chip); cursor: pointer; font-size: 18px; line-height: 1; }
+    .step:hover { border-color: var(--muted); }
+    .source { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 12px; min-height: 18px; }
+    .keys { margin-top: 12px; color: var(--muted); font-size: 11.5px; display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center; }
+    .keys span { white-space: nowrap; }
+    footer { display: flex; justify-content: space-between; margin: 12px 4px 0; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" />
+    <h1>Speedline</h1>
+    <label class="switch" data-i18n-title="enabled"><input type="checkbox" id="enabled" /><span></span></label>
+  </header>
+
+  <div id="main">
+    <div class="card site">
+      <div class="site-name" id="siteName"></div>
+      <div class="big">
+        <button class="step" id="slower" data-i18n-title="slower">−</button>
+        <output id="speed">2×</output>
+        <button class="step" id="faster" data-i18n-title="faster">+</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="source">
+        <span class="muted" id="source"></span>
+        <button class="link" id="useDefault" data-i18n="useDefault" hidden></button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 10px" id="siteCard">
+      <div class="row">
+        <div class="text"><div class="title" data-i18n="offOnSite"></div></div>
+        <label class="switch"><input type="checkbox" id="excluded" /><span></span></label>
+      </div>
+    </div>
+
+    <div class="keys" id="keys"></div>
+  </div>
+
+  <footer>
+    <a class="link" href="https://github.com/tikacrazy/speedline" target="_blank" rel="noopener">GitHub</a>
+    <button class="link" id="options" data-i18n="options"></button>
+  </footer>
+
+  <script src="settings.js"></script>
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+{
+  "appName": {
+    "message": "Speedline：動画の再生速度"
+  },
+  "appDescription": {
+    "message": "すべてのサイトの動画と音声を好きな速度で再生。サイトごとに記憶し、キーボードショートカットも使えます。"
+  },
+  "badgeOff": {
+    "message": "オフ"
+  },
+  "titleSpeed": {
+    "message": "Speedline：$1"
+  },
+  "titleOff": {
+    "message": "Speedline：このページではオフ"
+  },
+  "enabled": {
+    "message": "Speedline をオン"
+  },
+  "slower": {
+    "message": "遅く"
+  },
+  "faster": {
+    "message": "速く"
+  },
+  "useDefault": {
+    "message": "デフォルトに戻す"
+  },
+  "offOnSite": {
+    "message": "このサイトではオフ"
+  },
+  "options": {
+    "message": "オプション"
+  },
+  "speedOnSite": {
+    "message": "$1 での速度"
+  },
+  "speedEverywhere": {
+    "message": "すべてのサイトでの速度"
+  },
+  "defaultSpeed": {
+    "message": "デフォルトの速度"
+  },
+  "defaultSpeedSub": {
+    "message": "独自の速度がないすべてのサイトで使われます。"
+  },
+  "notOnThisPage": {
+    "message": "Chrome ではこのページで拡張機能を使えません。"
+  },
+  "rememberedForSite": {
+    "message": "このサイト用に記憶済み"
+  },
+  "usingDefault": {
+    "message": "デフォルト（$1）を使用中"
+  },
+  "keySlower": {
+    "message": "遅く（$1×）"
+  },
+  "keyFaster": {
+    "message": "速く（$1×）"
+  },
+  "keyReset": {
+    "message": "1× と元の速度を切替"
+  },
+  "keyRewind": {
+    "message": "$1 秒戻る"
+  },
+  "keyAdvance": {
+    "message": "$1 秒進む"
+  },
+  "rememberSites": {
+    "message": "サイトごとに速度を記憶"
+  },
+  "rememberSitesSub": {
+    "message": "サイトで選んだ速度は次回もそのサイトで使われます。オフにするとデフォルトの速度が変わります。"
+  },
+  "overlay": {
+    "message": "速度を変えたときに動画上に表示"
+  },
+  "autoNext": {
+    "message": "終わったら次のショート動画へ"
+  },
+  "autoNextSub": {
+    "message": "Facebook リールと YouTube ショートで、同じ動画を繰り返さずに次へ進みます。"
+  },
+  "sectionSpeed": {
+    "message": "速度"
+  },
+  "sectionShortcuts": {
+    "message": "キーボードショートカット"
+  },
+  "shortcuts": {
+    "message": "キーボードショートカットを使う"
+  },
+  "shortcutsSub": {
+    "message": "文字入力中でなければ、動画や音声のあるページで使えます。下のキーをクリックして新しいキーを押すと変更できます。"
+  },
+  "keyHelp": {
+    "message": "クリックしてキーを押します。Backspace で削除。"
+  },
+  "step": {
+    "message": "1 回の押下で変わる速度"
+  },
+  "seek": {
+    "message": "スキップする秒数"
+  },
+  "sectionSites": {
+    "message": "記憶したサイト"
+  },
+  "noSites": {
+    "message": "まだありません。サイトで速度を変えるとここに表示されます。"
+  },
+  "sitesOff": {
+    "message": "サイトごとの記憶はオフです。"
+  },
+  "sectionExcluded": {
+    "message": "これらのサイトではオフ"
+  },
+  "noExcluded": {
+    "message": "なし。Speedline はすべてのサイトで動作します。"
+  },
+  "excludedPlaceholder": {
+    "message": "example.com"
+  },
+  "add": {
+    "message": "追加"
+  },
+  "remove": {
+    "message": "削除"
+  },
+  "resetAll": {
+    "message": "すべてリセット"
+  },
+  "resetConfirm": {
+    "message": "記憶したサイトを含め、Speedline の設定をすべてリセットしますか？"
+  },
+  "saved": {
+    "message": "保存しました"
+  },
+  "version": {
+    "message": "バージョン $1"
+  }
+}

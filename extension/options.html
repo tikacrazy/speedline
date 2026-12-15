@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Speedline</title>
+  <link rel="icon" href="icons/icon32.png" />
+  <link rel="stylesheet" href="ui.css" />
+  <style>
+    body { font-size: 14px; }
+    main { max-width: 620px; margin: 0 auto; padding: 36px 20px 60px; }
+    header { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+    header img { width: 52px; height: 52px; }
+    header h1 { font-size: 22px; margin: 0; }
+    header p { margin: 0; color: var(--muted); }
+    .section-title { font-size: 14px; margin-top: 26px; }
+    .icon { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; color: #fff; font-size: 13px; }
+    select, input[type=number], input.key {
+      border: 1px solid var(--line); background: var(--card); border-radius: 7px; padding: 4px 8px;
+    }
+    input[type=number] { width: 72px; text-align: right; }
+    input.key {
+      width: 64px; text-align: center; text-transform: uppercase; cursor: pointer; font-weight: 600;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; caret-color: transparent;
+    }
+    input.key:focus { outline: 2px solid var(--accent); }
+    .site-row .speed { font-variant-numeric: tabular-nums; color: var(--muted); margin-right: 10px; }
+    .empty { color: var(--muted); padding: 12px 14px; }
+    #keyRows .row:first-child, #keyRows + .row { border-top: 1px solid var(--line); }
+    .remove { border: none; background: none; color: var(--muted); cursor: pointer; font-size: 16px; padding: 2px 6px; border-radius: 6px; }
+    .remove:hover { color: var(--danger); background: var(--chip); }
+    .add { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); }
+    .add input { flex: 1; border: 1px solid var(--line); background: var(--bg); border-radius: 7px; padding: 5px 9px; }
+    .footer { margin-top: 28px; display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 12.5px; }
+    #saved { transition: opacity .3s; opacity: 0; color: var(--muted); }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icons/icon128.png" alt="" />
+    <div>
+      <h1>Speedline</h1>
+      <p data-i18n="appDescription"></p>
+    </div>
+  </header>
+
+  <div class="section-title"><span class="icon" style="background:#2f6df6">▶</span><span data-i18n="sectionSpeed"></span></div>
+  <div class="card">
+    <div class="row">
+      <div class="text"><div class="title" data-i18n="enabled"></div></div>
+      <label class="switch"><input type="checkbox" id="enabled" /><span></span></label>
+    </div>
+    <div class="row">
+      <div class="text"><div class="title" data-i18n="defaultSpeed"></div><div class="sub" data-i18n="defaultSpeedSub"></div></div>
+      <select id="speed"></select>
+    </div>
+    <div class="row">
+      <div class="text"><div class="title" data-i18n="rememberSites"></div><div class="sub" data-i18n="rememberSitesSub"></div></div>
+      <label class="switch"><input type="checkbox" id="rememberSites" /><span></span></label>
+    </div>
+    <div class="row">
+      <div class="text"><div class="title" data-i18n="overlay"></div></div>
+      <label class="switch"><input type="checkbox" id="overlay" /><span></span></label>
+    </div>
+    <div class="row">
+      <div class="text"><div class="title" data-i18n="autoNext"></div><div class="sub" data-i18n="autoNextSub"></div></div>
+      <label class="switch"><input type="checkbox" id="autoNext" /><span></span></label>
+    </div>
+  </div>
+
+  <div class="section-title"><span class="icon" style="background:#8b5cf6">⌘</span><span data-i18n="sectionShortcuts"></span></div>
+  <div class="card">
+    <div class="row">
+      <div class="text"><div class="title" data-i18n="shortcuts"></div><div class="sub" data-i18n="shortcutsSub"></div></div>
+      <label class="switch"><input type="checkbox" id="shortcuts" /><span></span></label>
+    </div>
+    <div id="keyRows"></div>
+    <div class="row">
+      <div class="text"><div class="title" data-i18n="step"></div></div>
+      <input type="number" id="step" min="0.05" max="2" step="0.05" />
+    </div>
+    <div class="row">
+      <div class="text"><div class="title" data-i18n="seek"></div></div>
+      <input type="number" id="seek" min="1" max="120" step="1" />
+    </div>
+  </div>
+
+  <div class="section-title"><span class="icon" style="background:#10b981">◎</span><span data-i18n="sectionSites"></span></div>
+  <div class="card" id="sites"></div>
+
+  <div class="section-title"><span class="icon" style="background:#ef4444">⊘</span><span data-i18n="sectionExcluded"></span></div>
+  <div class="card">
+    <div id="excluded"></div>
+    <form class="add" id="addExcluded">
+      <input id="newExcluded" data-i18n-placeholder="excludedPlaceholder" autocomplete="off" spellcheck="false" />
+      <button class="btn" data-i18n="add"></button>
+    </form>
+  </div>
+
+  <div class="footer">
+    <button class="link" id="reset" data-i18n="resetAll"></button>
+    <span id="saved" data-i18n="saved"></span>
+    <span><a class="link" href="https://github.com/tikacrazy/speedline" target="_blank" rel="noopener">GitHub</a> · <span id="version"></span></span>
+  </div>
+</main>
+<script src="settings.js"></script>
+<script src="i18n.js"></script>
+<script src="options.js"></script>
+</body>
+</html>
