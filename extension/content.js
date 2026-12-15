@@ -22,9 +22,11 @@
 
   const isActive = () => settings && settings.enabled && !speedlineIsExcluded(settings, SITE);
   const isMedia = (el) => el instanceof HTMLMediaElement;
-  // Camera and screen-share feeds (video calls) are live and can't play faster. Streamed videos
-  // (Facebook, YouTube…) can report an endless duration while loading, so duration isn't checked.
-  const canChange = (m) => !m.srcObject;
+  // Camera and screen-share feeds (video calls) are live MediaStreams and can't play faster.
+  // Other players may also use srcObject (Facebook attaches a MediaSource there), so only
+  // MediaStreams are skipped. Streamed videos can report an endless duration while loading,
+  // so duration isn't checked either.
+  const canChange = (m) => !(typeof MediaStream !== 'undefined' && m.srcObject instanceof MediaStream);
 
   // ---- Setting the speed ----
 
