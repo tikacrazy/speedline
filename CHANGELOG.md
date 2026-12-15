@@ -6,6 +6,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-15
+
 ### Added
 - Volume above 100% (up to 300%) for quiet videos, remembered per site. Set it in the popup or with Q / W.
 - Time saved by watching faster, today and in total, in the popup and the options page. Kept on this computer only.
