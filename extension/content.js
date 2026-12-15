@@ -22,7 +22,29 @@
   const tracked = new WeakSet();
   const userSet = new WeakSet();  // media whose speed the user changed with a shortcut
 
-  const isActive = () => settings && settings.enabled && !speedlineIsExcluded(settings, SITE);
+  // When Speedline is reloaded, updated or removed, this copy of the script stays in pages that
+  // are already open but can no longer use Chrome's extension APIs ("Extension context
+  // invalidated"). It then stops quietly: its timers end, its labels go and the page is left alone
+  // until it is reloaded.
+  let gone = false;
+  const timers = [];
+  const alive = () => {
+    if (gone) return false;
+    try {
+      if (chrome.runtime && chrome.runtime.id) return true;
+    } catch (_) { /* invalidated */ }
+    gone = true;
+    timers.forEach(clearInterval);
+    document.querySelectorAll('speedline-overlay, speedline-date').forEach((el) => el.remove());
+    return false;
+  };
+  const store = (patch) => {
+    if (!alive()) return;
+    try { chrome.storage.sync.set(patch); } catch (_) { alive(); }
+  };
+  const UI_LANG = chrome.i18n.getUILanguage();
+
+  const isActive = () => settings && settings.enabled && !speedlineIsExcluded(settings, SITE) && alive();
   const isMedia = (el) => el instanceof HTMLMediaElement;
   // Camera and screen-share feeds (video calls) are live MediaStreams and can't play faster.
   // Other players may also use srcObject (Facebook attaches a MediaSource there), so only
@@ -145,15 +167,15 @@
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
       if (settings.rememberSites) {
-        chrome.storage.sync.set({ sites: speedlineSiteUpdate(settings, SITE, pageSpeed) });
+        store({ sites: speedlineSiteUpdate(settings, SITE, pageSpeed) });
       } else {
-        chrome.storage.sync.set({ speed: pageSpeed });
+        store({ speed: pageSpeed });
       }
     }, 400);
   };
 
   const report = () => {
-    if (!IS_TOP) return;
+    if (!IS_TOP || !alive()) return;
     try {
       chrome.runtime.sendMessage({ type: 'speed', speed: isActive() ? pageSpeed : null });
     } catch (_) {
@@ -375,7 +397,7 @@
     applyVolumeAll();
     clearTimeout(volumeSaveTimer);
     volumeSaveTimer = setTimeout(() => {
-      chrome.storage.sync.set({ volumes: speedlineVolumeUpdate(settings, SITE, pageVolume) });
+      store({ volumes: speedlineVolumeUpdate(settings, SITE, pageVolume) });
     }, 400);
   };
 
@@ -400,12 +422,12 @@
   }
 
   const sendSaved = () => {
-    if (unsentSaved < 1) return;
+    if (unsentSaved < 1 || !alive()) return;
     const seconds = unsentSaved;
     unsentSaved = 0;
     try { chrome.runtime.sendMessage({ type: 'saved', seconds }); } catch (_) { /* extension reloaded */ }
   };
-  setInterval(sendSaved, 15000);
+  timers.push(setInterval(sendSaved, 15000));
   document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && sendSaved());
   window.addEventListener('pagehide', sendSaved);
 
@@ -419,7 +441,7 @@
   let dateBox = null;
 
   const formatDate = (time) => {
-    const lang = chrome.i18n.getUILanguage();
+    const lang = UI_LANG;
     const date = new Date(time * 1000);
     const full = new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
     const sec = (time * 1000 - Date.now()) / 1000;
@@ -460,6 +482,7 @@
 
   if (IS_FACEBOOK) {
     document.addEventListener('speedline-fb-dates', (e) => {
+      if (!alive()) return;
       try {
         const pairs = JSON.parse(e.detail);
         for (const id of Object.keys(pairs)) {
@@ -469,7 +492,7 @@
       } catch (_) { /* not ours */ }
     });
     // Reels change without a page load, and the video moves as the page scrolls.
-    setInterval(() => document.visibilityState === 'visible' && showReelDate(), 400);
+    timers.push(setInterval(() => document.visibilityState === 'visible' && alive() && showReelDate(), 400));
   }
 
   // ---- Settings ----

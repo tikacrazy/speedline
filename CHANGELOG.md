@@ -11,6 +11,9 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Time saved by watching faster, today and in total, in the popup and the options page. Kept on this computer only.
 - The popup tells you when a new version is out. It asks GitHub for the latest version number at most every 12 hours; this can be turned off.
 
+### Fixed
+- No more "Extension context invalidated" errors in pages that were open while Speedline was reloaded or updated: the old copy now stops quietly until the page is reloaded.
+
 ## [1.0.0] - 2026-12-15
 
 First public release. Compared with the private FB Video Speed builds it was made from, Speedline works on every site instead of only Facebook.
