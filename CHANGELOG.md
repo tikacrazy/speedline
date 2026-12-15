@@ -6,6 +6,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-15
+
 ### Fixed
 - Facebook videos could freeze after dragging the progress bar: the picture showed but play did nothing. Facebook sets the speed to 0 while the bar is dragged, and Speedline kept that speed. A speed of 0 is now ignored.
 
