@@ -145,5 +145,14 @@
   },
   "reloadNow": {
     "message": "再読み込み"
+  },
+  "postedOn": {
+    "message": "投稿 $1 · $2"
+  },
+  "fbDates": {
+    "message": "Facebook リールの投稿日を表示"
+  },
+  "fbDatesSub": {
+    "message": "Facebook はリール画面で投稿日を表示しません。Speedline はページに読み込み済みのデータから日付を取り出し、動画の上に表示します。"
   }
 }

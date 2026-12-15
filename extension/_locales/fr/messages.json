@@ -145,5 +145,14 @@
   },
   "reloadNow": {
     "message": "Recharger"
+  },
+  "postedOn": {
+    "message": "Publié le $1 · $2"
+  },
+  "fbDates": {
+    "message": "Afficher la date de publication des Reels Facebook"
+  },
+  "fbDatesSub": {
+    "message": "Facebook masque la date dans le lecteur de Reels. Speedline l’affiche au-dessus de la vidéo, à partir des données déjà chargées par Facebook."
   }
 }

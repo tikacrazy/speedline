@@ -145,5 +145,14 @@
   },
   "reloadNow": {
     "message": "重新加载"
+  },
+  "postedOn": {
+    "message": "发布于 $1 · $2"
+  },
+  "fbDates": {
+    "message": "显示 Facebook Reels 的发布时间"
+  },
+  "fbDatesSub": {
+    "message": "Facebook 在 Reels 播放界面中隐藏了日期。Speedline 从页面已加载的数据中读取日期并显示在视频上方。"
   }
 }

@@ -145,5 +145,14 @@
   },
   "reloadNow": {
     "message": "Reload"
+  },
+  "postedOn": {
+    "message": "Posted $1 · $2"
+  },
+  "fbDates": {
+    "message": "Show when Facebook Reels were posted"
+  },
+  "fbDatesSub": {
+    "message": "Facebook hides the date in the Reels viewer. Speedline shows it above the video, read from the page Facebook already loaded."
   }
 }

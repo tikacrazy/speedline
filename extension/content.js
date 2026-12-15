@@ -312,6 +312,69 @@
     if (!m.paused && prev >= m.duration - 1.5 && cur < 1) goNext(s);
   }
 
+  // ---- Facebook Reels: upload date ----
+  // fb_dates.js (in the page's own world) passes { reelId: unixTime } pairs read from the data
+  // Facebook already loaded. The date is shown on the reel that is on screen.
+
+  const IS_FACEBOOK = IS_TOP && /(^|\.)facebook\.com$/.test(location.hostname);
+  const reelDates = new Map();
+  let dateHost = null;
+  let dateBox = null;
+
+  const formatDate = (time) => {
+    const lang = chrome.i18n.getUILanguage();
+    const date = new Date(time * 1000);
+    const full = new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+    const sec = (time * 1000 - Date.now()) / 1000;
+    const units = [['year', 31536000], ['month', 2592000], ['day', 86400], ['hour', 3600], ['minute', 60]];
+    const [unit, size] = units.find(([, n]) => Math.abs(sec) >= n) || ['minute', 60];
+    const ago = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' }).format(Math.round(sec / size), unit);
+    return chrome.i18n.getMessage('postedOn', [full, ago]);
+  };
+
+  const showReelDate = () => {
+    const id = (location.pathname.match(/^\/reel\/(\d+)/) || [])[1];
+    const time = id && settings && settings.enabled && settings.fbDates ? reelDates.get(id) : undefined;
+    const m = time ? mainMedia() : null;
+    if (!time || !m || m.tagName !== 'VIDEO') {
+      if (dateHost) dateHost.remove();
+      return;
+    }
+    if (!dateHost) {
+      dateHost = document.createElement('speedline-date');
+      const shadow = dateHost.attachShadow({ mode: 'closed' });
+      dateBox = document.createElement('div');
+      const style = document.createElement('style');
+      style.textContent = `div { position: fixed; z-index: 2147483646; pointer-events: none;
+        transform: translate(-50%, -100%); padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+        background: rgba(20, 22, 28, .72); color: #fff; backdrop-filter: blur(8px);
+        font: 500 12px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }`;
+      shadow.append(style, dateBox);
+    }
+    const parent = document.fullscreenElement || document.documentElement;
+    if (dateHost.parentNode !== parent) parent.appendChild(dateHost);
+    const r = m.getBoundingClientRect();
+    const text = formatDate(time);
+    if (dateBox.textContent !== text) dateBox.textContent = text;
+    // Just above the video, or inside its top edge when there is no room above.
+    dateBox.style.left = `${r.left + r.width / 2}px`;
+    dateBox.style.top = `${r.top >= 34 ? r.top - 6 : r.top + 32}px`;
+  };
+
+  if (IS_FACEBOOK) {
+    document.addEventListener('speedline-fb-dates', (e) => {
+      try {
+        const pairs = JSON.parse(e.detail);
+        for (const id of Object.keys(pairs)) {
+          if (/^\d+$/.test(id) && Number.isFinite(pairs[id])) reelDates.set(id, pairs[id]);
+        }
+        showReelDate();
+      } catch (_) { /* not ours */ }
+    });
+    // Reels change without a page load, and the video moves as the page scrolls.
+    setInterval(() => document.visibilityState === 'visible' && showReelDate(), 400);
+  }
+
   // ---- Settings ----
 
   const load = (initial) => speedlineLoad((s) => {

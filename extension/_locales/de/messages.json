@@ -145,5 +145,14 @@
   },
   "reloadNow": {
     "message": "Neu laden"
+  },
+  "postedOn": {
+    "message": "Gepostet $1 · $2"
+  },
+  "fbDates": {
+    "message": "Anzeigen, wann Facebook-Reels gepostet wurden"
+  },
+  "fbDatesSub": {
+    "message": "Facebook blendet das Datum im Reels-Player aus. Speedline zeigt es über dem Video an, aus den Daten, die Facebook bereits geladen hat."
   }
 }

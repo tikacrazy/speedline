@@ -32,6 +32,7 @@ It is plain JavaScript with no dependencies, no tracking and no network requests
 - **Keyboard shortcuts**: <kbd>S</kbd> slower, <kbd>D</kbd> faster, <kbd>R</kbd> 1× and back, <kbd>Z</kbd> back 10 s, <kbd>X</kbd> forward 10 s. They never fire while you type, and you can change every key.
 - **Speed on the video**: a small label shows the new speed for a moment when it changes.
 - **Next short video at the end**: Facebook Reels and YouTube Shorts move on instead of looping the same video (can be turned off).
+- **Post date on Facebook Reels**: the Reels viewer hides when a reel was posted; Speedline shows it above the video (can be turned off).
 - **Turn it off per site**, from the popup or the options page.
 - **Speed on the toolbar icon** for the tab you're looking at.
 - **7 languages**: English, Vietnamese, Spanish, French, German, Japanese and Simplified Chinese, following Chrome's language.
@@ -60,6 +61,8 @@ It also works in other Chromium browsers such as Edge, Brave, Arc, Vivaldi and O
 ## 🔒 Privacy and permissions
 
 Speedline collects nothing and makes no network requests. Settings are stored with `chrome.storage.sync`, so Chrome may sync them between your own browsers.
+
+On facebook.com, a small script (`fb_dates.js`) reads the post dates of Reels from the data Facebook's own page has already loaded, to show them on the video. It only reads, sends nothing anywhere, and can be turned off in Options.
 
 Chrome shows that it can "read and change all your data on all websites". That is because it has to find the video players on every site you visit. It only changes their speed and position and adds the small speed label; it reads nothing else from the page.
 

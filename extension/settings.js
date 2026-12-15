@@ -12,6 +12,7 @@ const SPEEDLINE_DEFAULTS = {
   step: 0.25,            // speed change per key press
   seek: 10,              // seconds for rewind / advance
   overlay: true,         // show the speed on the video when it changes
+  fbDates: true,         // Facebook Reels: show when the reel was posted
   autoNext: true,        // Facebook Reels and YouTube Shorts: go to the next one at the end
 };
 

@@ -50,6 +50,7 @@ const render = () => {
   $('rememberSites').checked = settings.rememberSites;
   $('overlay').checked = settings.overlay;
   $('autoNext').checked = settings.autoNext;
+  $('fbDates').checked = settings.fbDates;
   $('shortcuts').checked = settings.shortcuts;
   if (document.activeElement !== $('step')) $('step').value = settings.step;
   if (document.activeElement !== $('seek')) $('seek').value = settings.seek;
@@ -120,7 +121,7 @@ const setKey = (name, key) => {
   save({ keys });
 };
 
-for (const id of ['enabled', 'rememberSites', 'overlay', 'autoNext', 'shortcuts']) {
+for (const id of ['enabled', 'rememberSites', 'overlay', 'autoNext', 'fbDates', 'shortcuts']) {
   $(id).onchange = (e) => save({ [id]: e.target.checked });
 }
 $('speed').onchange = (e) => save({ speed: Number(e.target.value) });
