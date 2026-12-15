@@ -154,5 +154,44 @@
   },
   "fbDatesSub": {
     "message": "Facebook はリール画面で投稿日を表示しません。Speedline はページに読み込み済みのデータから日付を取り出し、動画の上に表示します。"
+  },
+  "updateAvailable": {
+    "message": "Speedline $1 が利用できます。"
+  },
+  "updateDownload": {
+    "message": "ダウンロード"
+  },
+  "volume": {
+    "message": "音量"
+  },
+  "volumeSub": {
+    "message": "このサイトの小さい音の動画を 100% 以上に"
+  },
+  "quieter": {
+    "message": "小さく"
+  },
+  "louder": {
+    "message": "大きく"
+  },
+  "keyQuieter": {
+    "message": "音量を下げる ($1%)"
+  },
+  "keyLouder": {
+    "message": "音量を上げる ($1%)"
+  },
+  "savedStats": {
+    "message": "今日の節約 $1 · 合計 $2"
+  },
+  "timeSaved": {
+    "message": "速く見て節約した時間"
+  },
+  "resetStats": {
+    "message": "リセット"
+  },
+  "checkUpdates": {
+    "message": "新しいバージョンを知らせる"
+  },
+  "checkUpdatesSub": {
+    "message": "ポップアップを開いたとき、最大 12 時間に 1 回、Speedline は GitHub に最新のバージョン番号を問い合わせます。あなたに関する情報は送信されません。"
   }
 }

@@ -154,5 +154,44 @@
   },
   "fbDatesSub": {
     "message": "Facebook 在 Reels 播放界面中隐藏了日期。Speedline 从页面已加载的数据中读取日期并显示在视频上方。"
+  },
+  "updateAvailable": {
+    "message": "Speedline $1 已发布。"
+  },
+  "updateDownload": {
+    "message": "下载"
+  },
+  "volume": {
+    "message": "音量"
+  },
+  "volumeSub": {
+    "message": "为此网站上声音太小的视频提高到 100% 以上"
+  },
+  "quieter": {
+    "message": "减小音量"
+  },
+  "louder": {
+    "message": "增大音量"
+  },
+  "keyQuieter": {
+    "message": "减小音量 ($1%)"
+  },
+  "keyLouder": {
+    "message": "增大音量 ($1%)"
+  },
+  "savedStats": {
+    "message": "今天节省 $1 · 总计 $2"
+  },
+  "timeSaved": {
+    "message": "加速观看节省的时间"
+  },
+  "resetStats": {
+    "message": "重置"
+  },
+  "checkUpdates": {
+    "message": "有新版本时提醒我"
+  },
+  "checkUpdatesSub": {
+    "message": "打开弹出窗口时，Speedline 最多每 12 小时向 GitHub 查询一次最新版本号。不会发送任何关于你的信息。"
   }
 }

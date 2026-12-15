@@ -15,6 +15,7 @@
 
   let settings = null;     // loaded from storage
   let pageSpeed = 1;       // speed for this page
+  let pageVolume = 1;      // 1 = the page's own volume; above 1 is boosted
   let lastSpeed = null;    // for the reset key: toggles between 1× and this
   const wanted = new WeakMap();   // media -> speed it should play at
   const expected = new WeakMap(); // media -> speed we just set (to tell our changes from the site's)
@@ -84,9 +85,12 @@
         });
       }
       m.addEventListener('timeupdate', onTimeUpdate);
+      m.addEventListener('timeupdate', countSaved);
+      m.addEventListener('play', () => applyVolume(m));
       m.addEventListener('ended', onEnded);
     }
     if (isActive()) setRate(m, wanted.get(m) ?? pageSpeed);
+    applyVolume(m);
   };
 
   // ---- Finding media, also in open shadow roots ----
@@ -205,10 +209,13 @@
     else if (action === 'reset') {
       if (pageSpeed !== 1) { lastSpeed = pageSpeed; changePageSpeed(1); }
       else changePageSpeed(lastSpeed || settings.speed);
+    } else if (action === 'quieter' || action === 'louder') {
+      changePageVolume(pageVolume + (action === 'louder' ? 1 : -1) * SPEEDLINE_VOLUME_STEP);
     } else if (action === 'rewind') m.currentTime = Math.max(0, m.currentTime - settings.seek);
     else if (action === 'advance') m.currentTime = Math.min(m.duration || Infinity, m.currentTime + settings.seek);
 
-    const text = action === 'rewind' ? `−${settings.seek}s` : action === 'advance' ? `+${settings.seek}s` : speedlineLabel(pageSpeed);
+    const text = action === 'rewind' ? `−${settings.seek}s` : action === 'advance' ? `+${settings.seek}s`
+      : action === 'quieter' || action === 'louder' ? `🔊 ${Math.round(pageVolume * 100)}%` : speedlineLabel(pageSpeed);
     showOverlay(m, text);
     e.preventDefault();
     e.stopImmediatePropagation();
@@ -312,6 +319,96 @@
     if (!m.paused && prev >= m.duration - 1.5 && cur < 1) goNext(s);
   }
 
+  // ---- Volume above 100% ----
+  // A web page can't set a volume above 100%, so the sound goes through a Web Audio gain. This is
+  // only set up once the user asks for more than 100% on a site, and only for media the page may
+  // route through Web Audio (same origin, blob: streams, or loaded with CORS): other media would
+  // turn silent. Chrome only lets audio start after the user has used the page, so until then the
+  // page keeps its own volume.
+
+  let audioCtx = null;
+  const gains = new WeakMap(); // media -> GainNode
+  let waitingForGesture = false;
+
+  const canBoost = (m) => {
+    if (!canChange(m)) return false;
+    const src = m.currentSrc || m.src;
+    if (!src || /^(blob|data|mediasource|mediastream):/.test(src)) return true;
+    try {
+      return new URL(src, location.href).origin === location.origin || m.crossOrigin !== null;
+    } catch (_) {
+      return false;
+    }
+  };
+
+  function applyVolume(m) {
+    const want = isActive() ? pageVolume : 1;
+    const gain = gains.get(m);
+    if (gain) { gain.gain.value = want; return; }
+    if (want <= 1 || !canBoost(m)) return;
+    const ua = navigator.userActivation;
+    if (ua && !ua.hasBeenActive) { waitingForGesture = true; return; }
+    try {
+      audioCtx = audioCtx || new AudioContext();
+      const source = audioCtx.createMediaElementSource(m);
+      const g = audioCtx.createGain();
+      g.gain.value = want;
+      source.connect(g).connect(audioCtx.destination);
+      gains.set(m, g);
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    } catch (_) {
+      // The page already routes this media through its own Web Audio graph.
+    }
+  }
+
+  const applyVolumeAll = () => allMedia().forEach(applyVolume);
+  for (const ev of ['pointerdown', 'keydown']) {
+    window.addEventListener(ev, () => {
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      if (waitingForGesture) { waitingForGesture = false; setTimeout(applyVolumeAll); }
+    }, true);
+  }
+
+  let volumeSaveTimer = null;
+  const changePageVolume = (volume) => {
+    pageVolume = speedlineVolumeClamp(volume);
+    applyVolumeAll();
+    clearTimeout(volumeSaveTimer);
+    volumeSaveTimer = setTimeout(() => {
+      chrome.storage.sync.set({ volumes: speedlineVolumeUpdate(settings, SITE, pageVolume) });
+    }, 400);
+  };
+
+  // ---- Time saved ----
+  // While media plays faster than 1×, each second of it takes less than a second to watch. The
+  // difference is added up here and sent to the background worker, which keeps the totals on
+  // this computer (chrome.storage.local). Muted videos (autoplaying feeds) don't count.
+
+  const statTime = new WeakMap();
+  let unsentSaved = 0;
+
+  function countSaved(e) {
+    const m = e.target;
+    const cur = m.currentTime;
+    const prev = statTime.get(m);
+    statTime.set(m, cur);
+    if (prev === undefined || m.paused || m.muted || m.volume === 0 || !isActive()) return;
+    const r = m.playbackRate;
+    const d = cur - prev;
+    if (r <= 1 || d <= 0 || d > r + 1) return; // slower, stopped, or a jump (seek)
+    unsentSaved += d - d / r;
+  }
+
+  const sendSaved = () => {
+    if (unsentSaved < 1) return;
+    const seconds = unsentSaved;
+    unsentSaved = 0;
+    try { chrome.runtime.sendMessage({ type: 'saved', seconds }); } catch (_) { /* extension reloaded */ }
+  };
+  setInterval(sendSaved, 15000);
+  document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && sendSaved());
+  window.addEventListener('pagehide', sendSaved);
+
   // ---- Facebook Reels: upload date ----
   // fb_dates.js (in the page's own world) passes { reelId: unixTime } pairs read from the data
   // Facebook already loaded. The date is shown on the reel that is on screen.
@@ -381,12 +478,14 @@
     const wasActive = isActive();
     settings = s;
     pageSpeed = speedlineSpeedFor(s, SITE);
+    pageVolume = speedlineVolumeFor(s, SITE);
     if (isActive()) {
       // A new page speed applies to every media element, also ones changed in the site's menu.
       for (const m of allMedia()) { track(m); setRate(m, pageSpeed); }
     } else if (wasActive && !initial) {
       restoreAll();
     }
+    applyVolumeAll();
     report();
   });
 

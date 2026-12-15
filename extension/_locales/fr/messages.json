@@ -154,5 +154,44 @@
   },
   "fbDatesSub": {
     "message": "Facebook masque la date dans le lecteur de Reels. Speedline l’affiche au-dessus de la vidéo, à partir des données déjà chargées par Facebook."
+  },
+  "updateAvailable": {
+    "message": "Speedline $1 est disponible."
+  },
+  "updateDownload": {
+    "message": "Télécharger"
+  },
+  "volume": {
+    "message": "Volume"
+  },
+  "volumeSub": {
+    "message": "Au-delà de 100 % pour les vidéos trop faibles sur ce site"
+  },
+  "quieter": {
+    "message": "Moins fort"
+  },
+  "louder": {
+    "message": "Plus fort"
+  },
+  "keyQuieter": {
+    "message": "Moins fort ($1 %)"
+  },
+  "keyLouder": {
+    "message": "Plus fort ($1 %)"
+  },
+  "savedStats": {
+    "message": "Gagné aujourd’hui : $1 · total : $2"
+  },
+  "timeSaved": {
+    "message": "Temps gagné en regardant plus vite"
+  },
+  "resetStats": {
+    "message": "Réinitialiser"
+  },
+  "checkUpdates": {
+    "message": "M’avertir des nouvelles versions"
+  },
+  "checkUpdatesSub": {
+    "message": "Au plus toutes les 12 heures, à l’ouverture de la fenêtre, Speedline demande à GitHub le numéro de la dernière version. Rien sur vous n’est envoyé."
   }
 }

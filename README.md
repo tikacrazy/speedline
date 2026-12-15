@@ -32,6 +32,9 @@ It is plain JavaScript with no dependencies, no tracking and no network requests
 - **Keyboard shortcuts**: <kbd>S</kbd> slower, <kbd>D</kbd> faster, <kbd>R</kbd> 1× and back, <kbd>Z</kbd> back 10 s, <kbd>X</kbd> forward 10 s. They never fire while you type, and you can change every key.
 - **Speed on the video**: a small label shows the new speed for a moment when it changes.
 - **Next short video at the end**: Facebook Reels and YouTube Shorts move on instead of looping the same video (can be turned off).
+- **Volume above 100%**: up to 300% for quiet videos, per site, from the popup or with <kbd>Q</kbd> / <kbd>W</kbd>.
+- **Time saved**: the popup shows how much time watching faster saved you today and in total. It stays on your computer.
+- **New version notice**: the popup tells you when a new release is out (can be turned off).
 - **Post date on Facebook Reels**: the Reels viewer hides when a reel was posted; Speedline shows it above the video (can be turned off).
 - **Turn it off per site**, from the popup or the options page.
 - **Speed on the toolbar icon** for the tab you're looking at.
@@ -60,7 +63,7 @@ It also works in other Chromium browsers such as Edge, Brave, Arc, Vivaldi and O
 
 ## 🔒 Privacy and permissions
 
-Speedline collects nothing and makes no network requests. Settings are stored with `chrome.storage.sync`, so Chrome may sync them between your own browsers.
+Speedline collects nothing. Its only network request: at most every 12 hours, when you open the popup, it asks GitHub for the latest version number (`api.github.com/repos/tikacrazy/speedline/releases/latest`). Nothing about you is sent, and it can be turned off in Options. The time-saved figures stay in `chrome.storage.local` on your computer. Settings are stored with `chrome.storage.sync`, so Chrome may sync them between your own browsers.
 
 On facebook.com, a small script (`fb_dates.js`) reads the post dates of Reels from the data Facebook's own page has already loaded, to show them on the video. It only reads, sends nothing anywhere, and can be turned off in Options.
 

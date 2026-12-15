@@ -154,5 +154,44 @@
   },
   "fbDatesSub": {
     "message": "Facebook hides the date in the Reels viewer. Speedline shows it above the video, read from the page Facebook already loaded."
+  },
+  "updateAvailable": {
+    "message": "Speedline $1 is available."
+  },
+  "updateDownload": {
+    "message": "Download"
+  },
+  "volume": {
+    "message": "Volume"
+  },
+  "volumeSub": {
+    "message": "Above 100% for quiet videos on this site"
+  },
+  "quieter": {
+    "message": "Quieter"
+  },
+  "louder": {
+    "message": "Louder"
+  },
+  "keyQuieter": {
+    "message": "Quieter ($1%)"
+  },
+  "keyLouder": {
+    "message": "Louder ($1%)"
+  },
+  "savedStats": {
+    "message": "Saved today $1 · total $2"
+  },
+  "timeSaved": {
+    "message": "Time saved by watching faster"
+  },
+  "resetStats": {
+    "message": "Reset"
+  },
+  "checkUpdates": {
+    "message": "Tell me about new versions"
+  },
+  "checkUpdatesSub": {
+    "message": "At most every 12 hours, when you open the popup, Speedline asks GitHub for the latest version number. Nothing about you is sent."
   }
 }

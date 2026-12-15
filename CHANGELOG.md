@@ -6,6 +6,11 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+- Volume above 100% (up to 300%) for quiet videos, remembered per site. Set it in the popup or with Q / W.
+- Time saved by watching faster, today and in total, in the popup and the options page. Kept on this computer only.
+- The popup tells you when a new version is out. It asks GitHub for the latest version number at most every 12 hours; this can be turned off.
+
 ## [1.0.0] - 2026-12-15
 
 First public release. Compared with the private FB Video Speed builds it was made from, Speedline works on every site instead of only Facebook.

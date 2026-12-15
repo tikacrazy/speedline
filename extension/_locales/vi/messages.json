@@ -154,5 +154,44 @@
   },
   "fbDatesSub": {
     "message": "Trình xem Reels của Facebook ẩn ngày đăng. Speedline hiện ngày đó phía trên video, lấy từ dữ liệu Facebook đã tải sẵn trên trang."
+  },
+  "updateAvailable": {
+    "message": "Đã có Speedline $1."
+  },
+  "updateDownload": {
+    "message": "Tải về"
+  },
+  "volume": {
+    "message": "Âm lượng"
+  },
+  "volumeSub": {
+    "message": "Trên 100% cho video tiếng nhỏ trên trang này"
+  },
+  "quieter": {
+    "message": "Nhỏ hơn"
+  },
+  "louder": {
+    "message": "To hơn"
+  },
+  "keyQuieter": {
+    "message": "Nhỏ hơn ($1%)"
+  },
+  "keyLouder": {
+    "message": "To hơn ($1%)"
+  },
+  "savedStats": {
+    "message": "Hôm nay tiết kiệm $1 · tổng $2"
+  },
+  "timeSaved": {
+    "message": "Thời gian tiết kiệm nhờ xem nhanh"
+  },
+  "resetStats": {
+    "message": "Đặt lại"
+  },
+  "checkUpdates": {
+    "message": "Báo khi có bản mới"
+  },
+  "checkUpdatesSub": {
+    "message": "Tối đa 12 giờ một lần, khi bạn mở popup, Speedline hỏi GitHub số phiên bản mới nhất. Không gửi thông tin gì về bạn."
   }
 }

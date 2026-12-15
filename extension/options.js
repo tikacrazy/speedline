@@ -2,7 +2,6 @@
 speedlineTranslate();
 
 const $ = (id) => document.getElementById(id);
-const KEY_NAMES = [['slower', 'keySlower'], ['faster', 'keyFaster'], ['reset', 'keyReset'], ['rewind', 'keyRewind'], ['advance', 'keyAdvance']];
 let settings = null;
 let savedTimer = null;
 
@@ -51,6 +50,7 @@ const render = () => {
   $('overlay').checked = settings.overlay;
   $('autoNext').checked = settings.autoNext;
   $('fbDates').checked = settings.fbDates;
+  $('checkUpdates').checked = settings.checkUpdates;
   $('shortcuts').checked = settings.shortcuts;
   if (document.activeElement !== $('step')) $('step').value = settings.step;
   if (document.activeElement !== $('seek')) $('seek').value = settings.seek;
@@ -68,13 +68,12 @@ const render = () => {
 
   const keyRows = $('keyRows');
   keyRows.textContent = '';
-  for (const [name, label] of KEY_NAMES) {
+  for (const [name, label] of SPEEDLINE_KEY_NAMES) {
     const row = document.createElement('div');
     row.className = 'row';
     const title = document.createElement('div');
     title.className = 'title';
-    const n = name === 'rewind' || name === 'advance' ? settings.seek : settings.step;
-    title.textContent = t(label, [String(n)]);
+    title.textContent = t(label, [speedlineKeyAmount(settings, name)]);
     const input = document.createElement('input');
     input.className = 'key';
     input.readOnly = true;
@@ -95,13 +94,19 @@ const render = () => {
 
   const sites = $('sites');
   sites.textContent = '';
-  const entries = Object.entries(settings.sites).sort(([a], [b]) => a.localeCompare(b));
-  if (!entries.length) sites.appendChild(empty(settings.rememberSites ? 'noSites' : 'sitesOff'));
-  for (const [site, speed] of entries) {
-    sites.appendChild(listRow(site, speedlineLabel(speed), () => {
-      const next = { ...settings.sites };
-      delete next[site];
-      save({ sites: next });
+  // Sites with their own speed, their own volume or both.
+  const names = [...new Set([...Object.keys(settings.sites), ...Object.keys(settings.volumes)])].sort((a, b) => a.localeCompare(b));
+  if (!names.length) sites.appendChild(empty(settings.rememberSites ? 'noSites' : 'sitesOff'));
+  for (const site of names) {
+    const extra = [];
+    if (typeof settings.sites[site] === 'number') extra.push(speedlineLabel(settings.sites[site]));
+    if (typeof settings.volumes[site] === 'number') extra.push(`🔊 ${Math.round(settings.volumes[site] * 100)}%`);
+    sites.appendChild(listRow(site, extra.join(' · '), () => {
+      const nextSites = { ...settings.sites };
+      const nextVolumes = { ...settings.volumes };
+      delete nextSites[site];
+      delete nextVolumes[site];
+      save({ sites: nextSites, volumes: nextVolumes });
     }));
   }
 
@@ -121,7 +126,7 @@ const setKey = (name, key) => {
   save({ keys });
 };
 
-for (const id of ['enabled', 'rememberSites', 'overlay', 'autoNext', 'fbDates', 'shortcuts']) {
+for (const id of ['enabled', 'rememberSites', 'overlay', 'autoNext', 'fbDates', 'shortcuts', 'checkUpdates']) {
   $(id).onchange = (e) => save({ [id]: e.target.checked });
 }
 $('speed').onchange = (e) => save({ speed: Number(e.target.value) });
@@ -146,6 +151,17 @@ $('reset').onclick = () => {
   if (confirm(t('resetConfirm'))) chrome.storage.sync.clear(() => save({}));
 };
 $('version').textContent = t('version', [chrome.runtime.getManifest().version]);
+
+// Time saved, kept on this computer.
+const lang = chrome.i18n.getUILanguage();
+const renderStats = () => chrome.storage.local.get({ savedTotal: 0, savedDay: '', savedToday: 0 }, (s) => {
+  const today = s.savedDay === speedlineToday() ? s.savedToday : 0;
+  $('statsText').textContent = t('savedStats', [speedlineDuration(today, lang), speedlineDuration(s.savedTotal, lang)]);
+  $('resetStats').hidden = s.savedTotal < 1;
+});
+$('resetStats').onclick = () => chrome.storage.local.set({ savedTotal: 0, savedToday: 0 });
+renderStats();
+chrome.storage.onChanged.addListener((_, area) => area === 'local' && renderStats());
 
 const load = () => speedlineLoad((s) => { settings = s; render(); });
 chrome.storage.onChanged.addListener((_, area) => area === 'sync' && load());

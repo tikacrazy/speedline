@@ -24,9 +24,28 @@ const setBadge = (speed, tabId) => {
 
 const updateDefault = () => speedlineLoad((s) => setBadge(s.enabled ? s.speed : null));
 
+// Time saved by watching faster, kept on this computer only. Pages send what they counted every
+// few seconds; the updates run one after another so none is lost.
+let statsQueue = Promise.resolve();
+const addSaved = (seconds) => {
+  statsQueue = statsQueue.then(() => new Promise((done) => {
+    chrome.storage.local.get({ savedTotal: 0, savedDay: '', savedToday: 0 }, (s) => {
+      const today = speedlineToday();
+      chrome.storage.local.set({
+        savedTotal: s.savedTotal + seconds,
+        savedDay: today,
+        savedToday: (s.savedDay === today ? s.savedToday : 0) + seconds,
+      }, done);
+    });
+  }));
+};
+
 chrome.runtime.onMessage.addListener((msg, sender) => {
   if (msg && msg.type === 'speed' && sender.tab && sender.frameId === 0) {
     setBadge(msg.speed, sender.tab.id);
+  }
+  if (msg && msg.type === 'saved' && sender.tab && Number.isFinite(msg.seconds) && msg.seconds > 0 && msg.seconds < 3600) {
+    addSaved(msg.seconds);
   }
 });
 
