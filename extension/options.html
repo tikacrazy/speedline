@@ -66,6 +66,16 @@
       <div class="text"><div class="title" data-i18n="autoNext"></div><div class="sub" data-i18n="autoNextSub"></div></div>
       <label class="switch"><input type="checkbox" id="autoNext" /><span></span></label>
     </div>
+    <div id="autoNextLimits">
+      <div class="row">
+        <div class="text"><div class="title" data-i18n="autoNextMaxVideos"></div><div class="sub" data-i18n="autoNextMaxVideosSub"></div></div>
+        <input type="number" id="autoNextMaxVideos" min="0" max="999" step="1" />
+      </div>
+      <div class="row">
+        <div class="text"><div class="title" data-i18n="autoNextMaxMinutes"></div><div class="sub" data-i18n="autoNextMaxMinutesSub"></div></div>
+        <input type="number" id="autoNextMaxMinutes" min="0" max="1440" step="1" />
+      </div>
+    </div>
     <div class="row">
       <div class="text"><div class="title" data-i18n="fbDates"></div><div class="sub" data-i18n="fbDatesSub"></div></div>
       <label class="switch"><input type="checkbox" id="fbDates" /><span></span></label>

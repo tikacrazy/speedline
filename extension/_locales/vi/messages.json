@@ -193,5 +193,23 @@
   },
   "checkUpdatesSub": {
     "message": "Tối đa 12 giờ một lần, khi bạn mở popup, Speedline hỏi GitHub số phiên bản mới nhất. Không gửi thông tin gì về bạn."
+  },
+  "autoNextMaxVideos": {
+    "message": "Giới hạn số video tự chuyển"
+  },
+  "autoNextMaxVideosSub": {
+    "message": "Tạm dừng sau số video này (0 = không giới hạn)"
+  },
+  "autoNextMaxMinutes": {
+    "message": "Giới hạn thời gian tự chuyển (phút)"
+  },
+  "autoNextMaxMinutesSub": {
+    "message": "Tạm dừng sau số phút này, tùy điều kiện nào đến trước (0 = không giới hạn)"
+  },
+  "pausedVideoLimit": {
+    "message": "Đã tạm dừng ($1 video)"
+  },
+  "pausedTimeLimit": {
+    "message": "Đã tạm dừng ($1 phút)"
   }
 }

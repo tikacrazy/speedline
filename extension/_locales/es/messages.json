@@ -193,5 +193,23 @@
   },
   "checkUpdatesSub": {
     "message": "Como mucho cada 12 horas, al abrir la ventana, Speedline consulta a GitHub el número de la última versión. No se envía nada sobre ti."
+  },
+  "autoNextMaxVideos": {
+    "message": "Máx. de videos en auto-siguiente"
+  },
+  "autoNextMaxVideosSub": {
+    "message": "Pausar después de esta cantidad de videos (0 = sin límite)"
+  },
+  "autoNextMaxMinutes": {
+    "message": "Tiempo máx. en auto-siguiente (minutos)"
+  },
+  "autoNextMaxMinutesSub": {
+    "message": "Pausar después de estos minutos, lo que ocurra primero (0 = sin límite)"
+  },
+  "pausedVideoLimit": {
+    "message": "Pausado ($1 videos)"
+  },
+  "pausedTimeLimit": {
+    "message": "Pausado ($1 min)"
   }
 }

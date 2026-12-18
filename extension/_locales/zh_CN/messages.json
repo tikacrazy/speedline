@@ -193,5 +193,23 @@
   },
   "checkUpdatesSub": {
     "message": "打开弹出窗口时，Speedline 最多每 12 小时向 GitHub 查询一次最新版本号。不会发送任何关于你的信息。"
+  },
+  "autoNextMaxVideos": {
+    "message": "自动连播最大视频数"
+  },
+  "autoNextMaxVideosSub": {
+    "message": "播放达到此数量后暂停（0 = 无限制）"
+  },
+  "autoNextMaxMinutes": {
+    "message": "自动连播最长时间（分钟）"
+  },
+  "autoNextMaxMinutesSub": {
+    "message": "达到此分钟数后暂停，以先到者为准（0 = 无限制）"
+  },
+  "pausedVideoLimit": {
+    "message": "已暂停（$1 个视频）"
+  },
+  "pausedTimeLimit": {
+    "message": "已暂停（$1 分钟）"
   }
 }

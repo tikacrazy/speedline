@@ -193,5 +193,23 @@
   },
   "checkUpdatesSub": {
     "message": "Au plus toutes les 12 heures, à l’ouverture de la fenêtre, Speedline demande à GitHub le numéro de la dernière version. Rien sur vous n’est envoyé."
+  },
+  "autoNextMaxVideos": {
+    "message": "Nombre max de vidéos (suivant auto)"
+  },
+  "autoNextMaxVideosSub": {
+    "message": "Mettre en pause après ce nombre de vidéos (0 = illimité)"
+  },
+  "autoNextMaxMinutes": {
+    "message": "Durée max (minutes)"
+  },
+  "autoNextMaxMinutesSub": {
+    "message": "Mettre en pause après ces minutes, selon ce qui arrive en premier (0 = illimité)"
+  },
+  "pausedVideoLimit": {
+    "message": "En pause ($1 vidéos)"
+  },
+  "pausedTimeLimit": {
+    "message": "En pause ($1 min)"
   }
 }

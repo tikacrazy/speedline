@@ -49,6 +49,9 @@ const render = () => {
   $('rememberSites').checked = settings.rememberSites;
   $('overlay').checked = settings.overlay;
   $('autoNext').checked = settings.autoNext;
+  if (document.activeElement !== $('autoNextMaxVideos')) $('autoNextMaxVideos').value = settings.autoNextMaxVideos;
+  if (document.activeElement !== $('autoNextMaxMinutes')) $('autoNextMaxMinutes').value = settings.autoNextMaxMinutes;
+  $('autoNextLimits').classList.toggle('disabled', !settings.autoNext);
   $('fbDates').checked = settings.fbDates;
   $('checkUpdates').checked = settings.checkUpdates;
   $('shortcuts').checked = settings.shortcuts;
@@ -137,6 +140,16 @@ $('step').onchange = (e) => {
 $('seek').onchange = (e) => {
   const v = Math.min(120, Math.max(1, Math.round(Number(e.target.value) || SPEEDLINE_DEFAULTS.seek)));
   save({ seek: v });
+};
+$('autoNextMaxVideos').onchange = (e) => {
+  const n = Number(e.target.value);
+  const v = Number.isFinite(n) && n >= 0 ? Math.min(999, Math.round(n)) : SPEEDLINE_DEFAULTS.autoNextMaxVideos;
+  save({ autoNextMaxVideos: v });
+};
+$('autoNextMaxMinutes').onchange = (e) => {
+  const n = Number(e.target.value);
+  const v = Number.isFinite(n) && n >= 0 ? Math.min(1440, Math.round(n)) : SPEEDLINE_DEFAULTS.autoNextMaxMinutes;
+  save({ autoNextMaxMinutes: v });
 };
 $('addExcluded').onsubmit = (e) => {
   e.preventDefault();

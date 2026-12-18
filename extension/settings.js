@@ -14,6 +14,8 @@ const SPEEDLINE_DEFAULTS = {
   overlay: true,         // show the speed on the video when it changes
   fbDates: true,         // Facebook Reels: show when the reel was posted
   autoNext: true,        // Facebook Reels and YouTube Shorts: go to the next one at the end
+  autoNextMaxVideos: 10, // pause auto-next after N videos (0 = unlimited)
+  autoNextMaxMinutes: 30,// pause auto-next after N minutes (0 = unlimited)
   volumes: {},           // site -> volume above 100%, e.g. { "coursera.org": 1.5 }
   checkUpdates: true,    // ask GitHub for the latest version number, at most every 12 hours
 };

@@ -255,7 +255,7 @@
   let overlayBox = null;
   let overlayTimer = null;
 
-  const showOverlay = (m, text) => {
+  const showOverlay = (m, text, durationMs = 900) => {
     if (!settings.overlay || m.tagName !== 'VIDEO') return;
     if (!overlayHost) {
       overlayHost = document.createElement('speedline-overlay');
@@ -281,7 +281,7 @@
     overlayTimer = setTimeout(() => {
       overlayBox.style.transition = 'opacity .35s';
       overlayBox.style.opacity = '0';
-    }, 900);
+    }, durationMs);
   };
 
   // ---- Next short video at the end (Facebook Reels, YouTube Shorts) ----
@@ -296,15 +296,16 @@
     },
     {
       matches: () => /(^|\.)youtube\.com$/.test(location.hostname) && location.pathname.startsWith('/shorts/'),
-      stopLoop: false,
+      stopLoop: true,
       next: () => clickFirst(['#navigation-button-down button', 'button[aria-label="Next video"]']),
     },
   ];
 
   const clickFirst = (selectors) => {
     for (const sel of selectors) {
-      const el = [...document.querySelectorAll(sel)]
-        .find((b) => b.getClientRects().length > 0 && b.getAttribute('aria-disabled') !== 'true' && !b.disabled);
+      const candidates = [...document.querySelectorAll(sel)]
+        .filter((b) => b.getAttribute('aria-disabled') !== 'true' && !b.disabled);
+      const el = candidates.find((b) => b.getClientRects().length > 0) || candidates[0];
       if (el) { el.click(); return true; }
     }
     // Both sites also move to the next video with the down arrow key.
@@ -317,34 +318,99 @@
   };
 
   let lastNext = 0;
+  let autoNextCount = 0;
+  let autoNextStart = 0;
+  let autoNextPausedByLimit = false;
   const lastTime = new WeakMap();
+
+  const resetAutoNextSession = () => {
+    autoNextCount = 0;
+    autoNextStart = 0;
+    autoNextPausedByLimit = false;
+  };
+
+  const pauseForLimit = (m, reason) => {
+    autoNextPausedByLimit = true;
+    if (m && !m.paused) {
+      try { m.pause(); } catch (_) {}
+    }
+    if (m) showOverlay(m, reason, 3500);
+  };
+
+  const checkAutoNextLimit = (m, advancing) => {
+    if (!settings || !settings.autoNext) return false;
+    if (autoNextPausedByLimit) {
+      if (m && !m.paused) {
+        try { m.pause(); } catch (_) {}
+      }
+      return true;
+    }
+    const maxVideos = Number(settings.autoNextMaxVideos) || 0;
+    const maxMinutes = Number(settings.autoNextMaxMinutes) || 0;
+    if (maxMinutes > 0 && autoNextStart > 0 && (Date.now() - autoNextStart) >= maxMinutes * 60000) {
+      pauseForLimit(m, chrome.i18n.getMessage('pausedTimeLimit', [String(maxMinutes)]) || `Paused (${maxMinutes} min)`);
+      return true;
+    }
+    if (advancing && maxVideos > 0 && autoNextCount >= maxVideos) {
+      pauseForLimit(m, chrome.i18n.getMessage('pausedVideoLimit', [String(maxVideos)]) || `Paused (${maxVideos} videos)`);
+      return true;
+    }
+    return false;
+  };
+
   const shortsFor = (m) => {
     if (!settings || !settings.autoNext || !isActive() || m.tagName !== 'VIDEO') return null;
     if (!Number.isFinite(m.duration) || m.duration <= 1) return null;
     return SHORTS.find((s) => s.matches()) || null;
   };
-  const goNext = (s) => {
+  const goNext = (s, m) => {
+    if (!autoNextStart) autoNextStart = Date.now();
+    if (checkAutoNextLimit(m, true)) return;
     const now = Date.now();
     if (now - lastNext < 2000) return;
     lastNext = now;
+    autoNextCount += 1;
     s.next();
   };
 
-  function onEnded(e) {
-    const s = shortsFor(e.target);
-    if (s) goNext(s);
-  }
-
-  // A looping video jumps from its end back to the start: treat that as the end.
-  function onTimeUpdate(e) {
-    const m = e.target;
+  function handleShortsProgress(m) {
     const s = shortsFor(m);
     if (!s) return;
+    if (!autoNextStart && !m.paused) autoNextStart = Date.now();
+    if (checkAutoNextLimit(m, false)) return;
     const prev = lastTime.get(m) ?? 0;
     const cur = m.currentTime;
     lastTime.set(m, cur);
-    if (s.stopLoop && m.loop) m.loop = false; // lets 'ended' fire
-    if (!m.paused && prev >= m.duration - 1.5 && cur < 1) goNext(s);
+    if (s.stopLoop && m.loop) m.loop = false; // lets 'ended' fire even in background tabs
+    if (m.ended) { goNext(s, m); return; }
+    // A looping video jumps from its end back to the start: treat that as the end
+    // (2.5s window handles 1Hz background tab timeupdate throttling).
+    if (!m.paused && prev >= m.duration - 2.5 && cur < prev - 1.5) goNext(s, m);
+  }
+
+  function onEnded(e) {
+    const m = e.target;
+    const s = shortsFor(m);
+    if (s) goNext(s, m);
+  }
+
+  function onTimeUpdate(e) {
+    handleShortsProgress(e.target);
+  }
+
+  // Background tabs throttle timeupdate; poll at 500ms so ended/looping videos still advance.
+  timers.push(setInterval(() => {
+    if (!alive() || !settings || !settings.autoNext || !isActive()) return;
+    if (!SHORTS.some((s) => s.matches())) return;
+    for (const m of allMedia()) {
+      if (m.tagName === 'VIDEO') handleShortsProgress(m);
+    }
+  }, 500));
+
+  for (const evt of ['pointerdown', 'keydown']) {
+    document.addEventListener(evt, (e) => {
+      if (e.isTrusted && autoNextPausedByLimit) resetAutoNextSession();
+    }, true);
   }
 
   // ---- Volume above 100% ----
@@ -505,7 +571,13 @@
 
   const load = (initial) => speedlineLoad((s) => {
     const wasActive = isActive();
+    const prevAutoNext = settings && settings.autoNext;
+    const prevMaxV = settings && settings.autoNextMaxVideos;
+    const prevMaxM = settings && settings.autoNextMaxMinutes;
     settings = s;
+    if (!initial && (prevAutoNext !== s.autoNext || prevMaxV !== s.autoNextMaxVideos || prevMaxM !== s.autoNextMaxMinutes)) {
+      resetAutoNextSession();
+    }
     pageSpeed = speedlineSpeedFor(s, SITE);
     pageVolume = speedlineVolumeFor(s, SITE);
     if (isActive()) {
