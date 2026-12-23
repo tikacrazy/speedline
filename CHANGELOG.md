@@ -6,6 +6,17 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-23
+
+### Added
+- Facebook Reels and YouTube Shorts: moving on by itself pauses after 10 videos or 30 minutes of playing. Click or press a key to go on. Change the limits in Options, 0 means no limit.
+
+### Changed
+- The popup's speed buttons have a new look: 1.0× and 2.0× are big and stand out, the other speeds sit below them.
+
+### Fixed
+- Facebook Reels and YouTube Shorts also move on to the next video while their tab is in the background.
+
 ## [1.1.1] - 2026-12-15
 
 ### Fixed

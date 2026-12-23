@@ -14,6 +14,18 @@ const setSpeed = (speed) => {
   }
 };
 
+// One button per speed, made once so the keyboard focus stays where it is.
+const chips = new Map();
+for (const p of SPEEDLINE_PRESETS) {
+  const big = SPEEDLINE_FAVORITES.includes(p);
+  const b = document.createElement('button');
+  b.className = big ? 'chip big-chip' : 'chip';
+  b.textContent = big ? `${p.toFixed(1)}×` : speedlineLabel(p);
+  b.onclick = () => setSpeed(p);
+  $(big ? 'favorites' : 'chips').appendChild(b);
+  chips.set(p, b);
+}
+
 const render = () => {
   const excluded = site ? speedlineIsExcluded(settings, site) : false;
   const own = site && settings.rememberSites && typeof settings.sites[site] === 'number';
@@ -26,14 +38,9 @@ const render = () => {
     : t('defaultSpeed');
   $('speed').textContent = speedlineLabel(speed);
 
-  const chips = $('chips');
-  chips.textContent = '';
-  for (const p of SPEEDLINE_PRESETS) {
-    const b = document.createElement('button');
-    b.className = 'chip' + (p === speed ? ' active' : '');
-    b.textContent = speedlineLabel(p);
-    b.onclick = () => setSpeed(p);
-    chips.appendChild(b);
+  for (const [p, b] of chips) {
+    b.classList.toggle('active', p === speed);
+    b.setAttribute('aria-pressed', String(p === speed));
   }
 
   $('source').textContent = !site ? t('notOnThisPage')

@@ -59,14 +59,26 @@ button, input, select { font: inherit; color: inherit; }
 .switch input:checked + span::after { transform: translateX(14px); }
 .switch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* Speed chips */
-.chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+/* Speed buttons: the two everyday speeds are big, the others sit below */
+.favorites { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .chip {
-  border: 1px solid transparent; background: var(--chip); border-radius: 8px; padding: 6px 0;
+  border: 1px solid transparent; background: var(--chip); border-radius: 9px; padding: 6px 0;
   cursor: pointer; font-variant-numeric: tabular-nums; font-weight: 500;
+  transition: background .12s, border-color .12s, transform .08s;
 }
-.chip:hover { border-color: var(--line); }
-.chip.active { background: var(--accent); color: var(--accent-text); }
+.chip:hover { border-color: var(--muted); }
+.chip:active { transform: scale(.97); }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.big-chip {
+  padding: 9px 0; border-radius: 12px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3;
+  color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, var(--card));
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--card));
+}
+.big-chip:hover { border-color: var(--accent); }
+.chip.active { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.big-chip.active { box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 40%, transparent); }
+@media (prefers-reduced-motion: reduce) { .chip { transition: none; } .chip:active { transform: none; } }
 
 .btn {
   border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 5px 12px; cursor: pointer;

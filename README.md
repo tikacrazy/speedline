@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/license-MIT-22C55E?style=flat-square" alt="MIT license" />
 </p>
 
-<p align="center"><img src="docs/screenshot.png" width="680" alt="Speedline popup next to a video showing 1.75×" /></p>
+<p align="center"><img src="docs/screenshot.png" width="680" alt="Speedline popup next to a video showing 2×" /></p>
 
 ## Why Speedline?
 
@@ -31,7 +31,7 @@ It is plain JavaScript with no dependencies, no tracking and no network requests
 - **Remembers each site**: a speed you choose on a site is used there next time. Turn it off to have one speed everywhere.
 - **Keyboard shortcuts**: <kbd>S</kbd> slower, <kbd>D</kbd> faster, <kbd>R</kbd> 1× and back, <kbd>Z</kbd> back 10 s, <kbd>X</kbd> forward 10 s. They never fire while you type, and you can change every key.
 - **Speed on the video**: a small label shows the new speed for a moment when it changes.
-- **Next short video at the end**: Facebook Reels and YouTube Shorts move on instead of looping the same video (can be turned off).
+- **Next short video at the end**: Facebook Reels and YouTube Shorts move on instead of looping the same video, and pause after 10 videos or 30 minutes (change the limits or turn it off in Options).
 - **Volume above 100%**: up to 300% for quiet videos, per site, from the popup or with <kbd>Q</kbd> / <kbd>W</kbd>.
 - **Time saved**: the popup shows how much time watching faster saved you today and in total. It stays on your computer.
 - **New version notice**: the popup tells you when a new release is out (can be turned off).

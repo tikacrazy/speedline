@@ -21,6 +21,7 @@ const SPEEDLINE_DEFAULTS = {
 };
 
 const SPEEDLINE_PRESETS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4];
+const SPEEDLINE_FAVORITES = [1, 2]; // the big buttons in the popup
 const SPEEDLINE_MIN = 0.25;
 const SPEEDLINE_MAX = 16; // Chrome's limit
 const SPEEDLINE_VOLUME_MAX = 3;   // 300%

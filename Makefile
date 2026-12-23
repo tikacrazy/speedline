@@ -8,6 +8,7 @@ check:
 	@for f in extension/manifest.json extension/_locales/*/messages.json; do node -e "JSON.parse(require('fs').readFileSync('$$f','utf8'))" || { echo "bad JSON: $$f"; exit 1; }; done
 	@node scripts/check_locales.js
 	@node tests/test_ratechange.js
+	@node tests/test_autonext.js
 	@echo "✅ Checks passed"
 
 dist: check

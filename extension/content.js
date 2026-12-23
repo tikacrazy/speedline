@@ -320,12 +320,15 @@
   let lastNext = 0;
   let autoNextCount = 0;
   let autoNextStart = 0;
+  let lastPlaying = 0; // when a short video was last seen playing
   let autoNextPausedByLimit = false;
   const lastTime = new WeakMap();
+  const movedOn = new WeakSet(); // ended videos already left: sites keep them in the page
 
   const resetAutoNextSession = () => {
     autoNextCount = 0;
     autoNextStart = 0;
+    lastPlaying = 0;
     autoNextPausedByLimit = false;
   };
 
@@ -364,19 +367,29 @@
     return SHORTS.find((s) => s.matches()) || null;
   };
   const goNext = (s, m) => {
+    if (m.ended && movedOn.has(m)) return;
     if (!autoNextStart) autoNextStart = Date.now();
     if (checkAutoNextLimit(m, true)) return;
     const now = Date.now();
     if (now - lastNext < 2000) return;
     lastNext = now;
     autoNextCount += 1;
+    if (m.ended) movedOn.add(m);
     s.next();
   };
 
   function handleShortsProgress(m) {
     const s = shortsFor(m);
     if (!s) return;
-    if (!autoNextStart && !m.paused) autoNextStart = Date.now();
+    if (!m.ended) {
+      movedOn.delete(m);
+      if (m.paused) { lastTime.set(m, m.currentTime); return; }
+      // Only time spent playing counts: a longer break moves the start along.
+      const now = Date.now();
+      if (!autoNextStart) autoNextStart = now;
+      else if (lastPlaying && now - lastPlaying > 5000) autoNextStart += now - lastPlaying;
+      lastPlaying = now;
+    }
     if (checkAutoNextLimit(m, false)) return;
     const prev = lastTime.get(m) ?? 0;
     const cur = m.currentTime;
@@ -384,8 +397,8 @@
     if (s.stopLoop && m.loop) m.loop = false; // lets 'ended' fire even in background tabs
     if (m.ended) { goNext(s, m); return; }
     // A looping video jumps from its end back to the start: treat that as the end
-    // (2.5s window handles 1Hz background tab timeupdate throttling).
-    if (!m.paused && prev >= m.duration - 2.5 && cur < prev - 1.5) goNext(s, m);
+    // (background tabs report the time once a second, so at 2× up to 2 s are missing on each side).
+    if (prev >= m.duration - 2.5 && cur < 2.5 && cur < prev - 1.5) goNext(s, m);
   }
 
   function onEnded(e) {
