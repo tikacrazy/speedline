@@ -322,8 +322,26 @@
   let autoNextStart = 0;
   let lastPlaying = 0; // when a short video was last seen playing
   let autoNextPausedByLimit = false;
-  const lastTime = new WeakMap();
+  const lastTime = new WeakMap(); // video -> { time, src } when last looked at
   const movedOn = new WeakSet(); // ended videos already left: sites keep them in the page
+
+  // The video that should have been left but wasn't: stopped by a limit, or its tab was hidden (YouTube
+  // ignores its Next button then). Only used while the page still shows that same video at its end.
+  let stuck = null;
+  const remember = (s, m) => { stuck = { s, m, src: m.currentSrc, href: location.href }; };
+  const leaveStuck = () => {
+    const k = stuck;
+    stuck = null;
+    if (!k || !isActive() || !settings.autoNext || !k.m.isConnected || k.href !== location.href || k.src !== k.m.currentSrc) return;
+    if (k.m.currentTime < k.m.duration - 0.5) return; // playing again
+    lastNext = Date.now();
+    autoNextCount += 1;
+    movedOn.add(k.m);
+    k.s.next();
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && !autoNextPausedByLimit) setTimeout(leaveStuck, 300);
+  });
 
   const resetAutoNextSession = () => {
     autoNextCount = 0;
@@ -369,12 +387,14 @@
   const goNext = (s, m) => {
     if (m.ended && movedOn.has(m)) return;
     if (!autoNextStart) autoNextStart = Date.now();
-    if (checkAutoNextLimit(m, true)) return;
     const now = Date.now();
     if (now - lastNext < 2000) return;
+    if (checkAutoNextLimit(m, true)) { if (m.ended) movedOn.add(m); remember(s, m); return; }
     lastNext = now;
+    stuck = null;
     autoNextCount += 1;
     if (m.ended) movedOn.add(m);
+    if (document.visibilityState === 'hidden') remember(s, m);
     s.next();
   };
 
@@ -383,7 +403,7 @@
     if (!s) return;
     if (!m.ended) {
       movedOn.delete(m);
-      if (m.paused) { lastTime.set(m, m.currentTime); return; }
+      if (m.paused) { lastTime.set(m, { time: m.currentTime, src: m.currentSrc }); return; }
       // Only time spent playing counts: a longer break moves the start along.
       const now = Date.now();
       if (!autoNextStart) autoNextStart = now;
@@ -391,9 +411,11 @@
       lastPlaying = now;
     }
     if (checkAutoNextLimit(m, false)) return;
-    const prev = lastTime.get(m) ?? 0;
+    const last = lastTime.get(m);
+    // YouTube plays every Short in the same element: a position in the previous one says nothing.
+    const prev = last && last.src === m.currentSrc ? last.time : 0;
     const cur = m.currentTime;
-    lastTime.set(m, cur);
+    lastTime.set(m, { time: cur, src: m.currentSrc });
     if (s.stopLoop && m.loop) m.loop = false; // lets 'ended' fire even in background tabs
     if (m.ended) { goNext(s, m); return; }
     // A looping video jumps from its end back to the start: treat that as the end
@@ -422,7 +444,9 @@
 
   for (const evt of ['pointerdown', 'keydown']) {
     document.addEventListener(evt, (e) => {
-      if (e.isTrusted && autoNextPausedByLimit) resetAutoNextSession();
+      if (!e.isTrusted || !autoNextPausedByLimit) return;
+      resetAutoNextSession();
+      setTimeout(leaveStuck, 1000); // unless this click or key already led to another video or plays it again
     }, true);
   }
 

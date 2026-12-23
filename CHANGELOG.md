@@ -6,6 +6,13 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-23
+
+### Fixed
+- YouTube Shorts: the limit on the number of videos stopped at the start of the next video instead of the end, and on a slow connection a video could be skipped.
+- After auto-next paused at its limit, a click or key now really goes on to the next video.
+- YouTube Shorts in a background tab stayed on the ended video. YouTube can't change videos while its tab is hidden, so Speedline moves on as soon as you come back.
+
 ## [1.2.0] - 2026-12-23
 
 ### Added

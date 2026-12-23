@@ -40,6 +40,7 @@ function page(settings = {}) {
     querySelector: () => null,
     querySelectorAll: (q) => (/aria-label="Next card"/.test(q) ? [button] : /video/.test(q) ? videos : []),
   };
+  p.document = document;
   const window = { addEventListener() {}, removeEventListener() {} };
   window.top = window;
   class FakeDate extends Date { static now() { return now; } }
@@ -49,7 +50,7 @@ function page(settings = {}) {
     innerWidth: 1200, innerHeight: 800, performance: { now: () => now },
     MutationObserver: class { observe() {} disconnect() {} },
     KeyboardEvent: class {}, Event: class {}, CustomEvent: class {},
-    setInterval: (f, ms) => intervals.push({ f, ms, at: now + ms }), clearInterval() {}, setTimeout: () => 0, clearTimeout() {},
+    setInterval: (f, ms) => intervals.push({ f, ms, at: now + ms }), clearInterval() {}, setTimeout: (f, ms) => intervals.push({ f, ms: Infinity, at: now + ms }), clearTimeout() {},
     getComputedStyle: () => ({ visibility: 'visible', display: 'block' }),
     chrome: {
       runtime: { id: 'x', onMessage: { addListener() {} }, sendMessage() {}, lastError: null },
@@ -97,7 +98,7 @@ const tests = {
     assert.strictEqual(p.paused('pausedVideoLimit'), 1);
     p.fire('pointerdown', { target: null });
     p.run(5);
-    assert.strictEqual(p.clicks, 4);
+    assert.strictEqual(p.clicks, 4); // left the video it had stopped on
   },
   'stops after the chosen time, on the video that is playing'() {
     const p = page({ autoNextMaxMinutes: 1 });
@@ -110,6 +111,35 @@ const tests = {
     p.run(20);
     assert.strictEqual(v.paused, true);
     assert.strictEqual(p.paused('pausedTimeLimit'), 1);
+  },
+  'one element for all videos (YouTube): the next one plays to its end'() {
+    const p = page({ autoNextMaxVideos: 2 });
+    const v = p.add(60);
+    v.currentSrc = 'blob:0';
+    p.next = () => { v.nextUp = 3; }; // the next video takes a while to load
+    const step = () => {
+      p.run(1);
+      if (v.nextUp && !--v.nextUp) Object.assign(v, { currentSrc: `blob:${p.clicks}`, duration: 30, currentTime: 0, ended: false, paused: false, loop: true });
+    };
+    for (let i = 0; i < 80; i++) step();
+    assert.strictEqual(p.clicks, 1);
+    for (let i = 0; i < 25; i++) step();
+    assert.strictEqual(p.clicks, 2);
+    assert.strictEqual(v.paused, false);
+    for (let i = 0; i < 40; i++) step();
+    assert.strictEqual(p.clicks, 2);
+    assert.strictEqual(v.paused, true);
+  },
+  'a hidden tab that ignored Next moves on when it is shown again, once'() {
+    const p = page();
+    p.document.visibilityState = 'hidden';
+    p.add(10);
+    p.run(60);
+    assert.strictEqual(p.clicks, 1);
+    p.document.visibilityState = 'visible';
+    p.fire('visibilitychange', {});
+    p.run(60);
+    assert.strictEqual(p.clicks, 2);
   },
   'time spent paused does not count towards the time limit'() {
     const p = page({ autoNextMaxMinutes: 1 });
